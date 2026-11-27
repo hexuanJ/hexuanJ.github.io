@@ -475,27 +475,59 @@ section { scroll-margin-top: 76px; }
   list-style: circle;
 }
 
-/* 结果卡片 */
+/* 结果卡片：上半部分是技术路线示意图，下半部分是关键指标 */
 
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 160px;
-  padding: 14px 16px 13px;
+.tech-card {
+  width: 300px;
+  padding: 12px 12px 13px;
   border: 1px solid #e6ebf1;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #fff, #f5f8fc);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f6f8fb);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   font-size: 12px;
   line-height: 1.4;
 }
 
-.stat-card-title {
-  margin-bottom: 10px;
+.tech-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--heading);
+}
+
+.tech-card-title::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--link);
+}
+
+/* 示意图铺满卡片宽度，图内自带留白 */
+.tech-pipeline {
+  display: block;
+  width: calc(100% + 24px);
+  margin: 0 -12px;
+  height: auto;
+}
+
+.pi {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tech-metrics {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #dfe5ec;
 }
 
 .stat-row {
@@ -567,15 +599,20 @@ section { scroll-margin-top: 76px; }
   font-variant-numeric: tabular-nums;
 }
 
-.stat-card-note {
-  margin-top: auto;
-  padding-top: 9px;
-  border-top: 1px dashed #dfe5ec;
+/* 文字型的指标值（如 1000 → 50）用小一点的字号 */
+.stat-big-value-text {
+  padding-top: 4px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.stat-note {
+  margin-top: 9px;
   font-size: 11.5px;
   color: var(--muted);
 }
 
-.stat-card-note b { color: var(--ink); }
+.stat-note b { color: var(--ink); }
 
 /* 卡片进入视野后，柱状条从 0 长到实际值 */
 html.js .project-item .stat-fill {
@@ -734,6 +771,8 @@ html.js .reveal-item.visible {
     width: 100%;
     max-width: 360px;
   }
+
+  .tech-card { width: 100%; }
 
   .project-date { flex-basis: 100%; margin-left: 0; }
 

@@ -97,6 +97,16 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h7"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 2.5 8.5 12 13.5l9.5-5z"/><path d="m2.5 14 9.5 5 9.5-5"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M18.5 2.5v4.7h-4.7"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.7 10.6 15.8M16.7 7.7 13.4 15.8M8.5 5.5h7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.8" cy="10" r="1.6"/><path d="m4 17.5 5-5 3.8 3.8 2.7-2.7 4.5 4.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M12 6.5V18M9 18h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-5.6 7.5-5.6s6.3 1.6 7.5 5.6"/></symbol>
+    <symbol id="i-noise" viewBox="0 0 24 24"><path d="M5 6h.01M12 5h.01M19 7h.01M7.5 12h.01M15.5 11.5h.01M4.5 18h.01M11.5 18.5h.01M19 17.5h.01"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3h-1"/></symbol>
   </svg>
 
   <a class="skip-link" href="#biography">跳到主要内容</a>
@@ -270,19 +280,53 @@
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title"><span class="section-emoji" aria-hidden="true">🚀</span>项目经历</h2>
         <ul class="project-list">
+
           <li class="project-item reveal-item">
             <div class="project-figure">
-              <div class="stat-card">
-                <div class="stat-card-title">严格购买成功率</div>
-                <div class="stat-bars">
-                  <div class="stat-row"><span class="stat-label">GRPO</span><span class="stat-track"><span class="stat-fill" style="--value:75%"></span></span><span class="stat-value">75.0%</span></div>
-                  <div class="stat-row"><span class="stat-label">SFT</span><span class="stat-track"><span class="stat-fill stat-fill-soft" style="--value:64.5%"></span></span><span class="stat-value">64.5%</span></div>
-                  <div class="stat-row"><span class="stat-label">Base</span><span class="stat-track"></span><span class="stat-value">0%</span></div>
+              <div class="tech-card">
+                <div class="tech-card-title">后训练流程</div>
+                <svg class="tech-pipeline" viewBox="0 0 600 190" role="img" aria-label="后训练流程：GLM、DeepSeek 等教师模型的轨迹经清洗和 reward-v3 过滤，蒸馏得到 1008 条教师轨迹，用于 Qwen3.5-4B 的 SFT 冷启动；再经难度探测筛出 311 条高信号样本，做带动作级信用分配的在线 GRPO。">
+                  <defs><marker id="arr-t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker></defs>
+                  <g font-size="17" fill="#6b7177" text-anchor="middle">
+                    <text x="100" y="26" dominant-baseline="central">GLM / DeepSeek</text>
+                    <text x="300" y="26" dominant-baseline="central">轨迹清洗 · reward-v3 过滤</text>
+                    <text x="500" y="26" dominant-baseline="central">难度探测：311 高信号</text>
+                  </g>
+                  <g stroke="#7b8494" stroke-width="1.6">
+                    <line x1="100" y1="44" x2="100" y2="72" marker-end="url(#arr-t1)"/>
+                    <line x1="300" y1="44" x2="300" y2="72" marker-end="url(#arr-t1)"/>
+                    <line x1="500" y1="44" x2="500" y2="72" marker-end="url(#arr-t1)"/>
+                    <line x1="178" y1="103" x2="212" y2="103" marker-end="url(#arr-t1)"/>
+                    <line x1="384" y1="103" x2="418" y2="103" marker-end="url(#arr-t1)"/>
+                  </g>
+                  <g font-size="21" text-anchor="middle">
+                    <rect x="22" y="78" width="156" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <use href="#i-db" x="38" y="93" width="20" height="20" class="pi" color="#4e79a7"/>
+                    <text x="112" y="103" dominant-baseline="central" fill="#30353b">教师蒸馏</text>
+                    <rect x="216" y="78" width="168" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <use href="#i-layers" x="232" y="93" width="20" height="20" class="pi" color="#4e79a7"/>
+                    <text x="308" y="103" dominant-baseline="central" fill="#30353b">SFT 冷启动</text>
+                    <rect x="422" y="78" width="156" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
+                    <use href="#i-loop" x="438" y="93" width="20" height="20" class="pi" color="#b3541e"/>
+                    <text x="512" y="103" dominant-baseline="central" fill="#30353b">在线 GRPO</text>
+                  </g>
+                  <g font-size="17" fill="#6b7177" text-anchor="middle">
+                    <text x="100" y="152" dominant-baseline="central">教师轨迹 1008 条</text>
+                    <text x="300" y="152" dominant-baseline="central">Qwen3.5-4B 冷启动</text>
+                    <text x="500" y="152" dominant-baseline="central">动作级信用分配</text>
+                  </g>
+                </svg>
+                <div class="tech-metrics">
+                  <div class="stat-bars">
+                    <div class="stat-row"><span class="stat-label">GRPO</span><span class="stat-track"><span class="stat-fill" style="--value:75%"></span></span><span class="stat-value">75.0%</span></div>
+                    <div class="stat-row"><span class="stat-label">SFT</span><span class="stat-track"><span class="stat-fill stat-fill-soft" style="--value:64.5%"></span></span><span class="stat-value">64.5%</span></div>
+                    <div class="stat-row"><span class="stat-label">Base</span><span class="stat-track"></span><span class="stat-value">0%</span></div>
+                  </div>
+                  <div class="stat-note">严格购买成功率：较 SFT 提升 <b>+10.5 pts</b>，错误购买率 12% → 1%</div>
                 </div>
-                <div class="stat-card-note">较 SFT 提升 <b>+10.5 pts</b>，错误购买率 12% → 1%</div>
               </div>
             </div>
-            <div class="project-info">
+<div class="project-info">
               <p class="project-line"><span class="project-title">基于 Agentic RL 的长程购物智能体</span><span class="project-links-inline">[<a href="https://github.com/hexuanJ/shopping-grpo-longhorizon-main" target="_blank" rel="noopener">代码</a>]</span><span class="project-date">2026.08 – 至今</span></p>
               <p class="project-keywords">关键词：Agentic RL、Qwen3.5-4B、教师蒸馏、SFT、在线 GRPO、动作级信用分配、工具调用</p>
               <ul class="project-detail">
@@ -302,16 +346,66 @@
 
           <li class="project-item reveal-item">
             <div class="project-figure">
-              <div class="stat-card">
-                <div class="stat-card-title">评测结果</div>
-                <div class="stat-grid">
-                  <div class="stat-big"><span class="stat-big-label">pass@5</span><span class="stat-big-value">1.00</span></div>
-                  <div class="stat-big"><span class="stat-big-label">pass<sup>5</sup></span><span class="stat-big-value">0.9167</span></div>
+              <div class="tech-card">
+                <div class="tech-card-title">运行与自进化流程</div>
+                <svg class="tech-pipeline" viewBox="0 0 600 282" role="img" aria-label="运行流程：学生求助先按规则做意图分类，特定教学流程走显式 Graph（讲题、出题），通用任务交给 Agent Loop，再由教学机制（五级提示、BKT、延迟复测）判定真实掌握度；失败轨迹经诊断和聚类后，在 Planning、Action、Memory 三层生成候选模块，经分层重放筛选和剪枝验证，回流改进 harness 架构。">
+                  <defs><marker id="arr-t2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker><marker id="arr-t2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7e57c2"/></marker></defs>
+                  <g stroke="#7b8494" stroke-width="1.6" fill="none">
+                    <line x1="142" y1="35" x2="168" y2="35" marker-end="url(#arr-t2)"/>
+                    <path d="M232 58 V72 H117 V84" marker-end="url(#arr-t2)"/>
+                    <path d="M312 58 V72 H300 V84" marker-end="url(#arr-t2)"/>
+                    <line x1="117" y1="136" x2="117" y2="156" marker-end="url(#arr-t2)"/>
+                    <line x1="300" y1="136" x2="300" y2="156" marker-end="url(#arr-t2)"/>
+                    <line x1="197" y1="210" x2="197" y2="226" marker-end="url(#arr-t2)"/>
+                  </g>
+                  <g stroke="#7e57c2" stroke-width="1.6" fill="none">
+                    <line x1="372" y1="186" x2="396" y2="186" marker-end="url(#arr-t2b)"/>
+                    <line x1="400" y1="105" x2="378" y2="105" marker-end="url(#arr-t2b)"/>
+                  </g>
+                  <g font-size="20" text-anchor="middle">
+                    <rect x="22" y="12" width="120" height="46" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
+                    <use href="#i-user" x="36" y="25" width="20" height="20" class="pi" color="#b7791f"/>
+                    <text x="94" y="35" dominant-baseline="central" fill="#7a4f12">学生求助</text>
+                    <rect x="172" y="12" width="200" height="46" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <text x="272" y="35" dominant-baseline="central" fill="#30353b">意图分类 · 规则</text>
+                    <rect x="22" y="86" width="190" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <use href="#i-flow" x="38" y="101" width="20" height="20" class="pi" color="#4e79a7"/>
+                    <text x="134" y="105" dominant-baseline="central" fill="#30353b">显式 Graph</text>
+                    <rect x="228" y="86" width="144" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <use href="#i-loop" x="242" y="101" width="20" height="20" class="pi" color="#4e79a7"/>
+                    <text x="316" y="105" dominant-baseline="central" fill="#30353b">Agent Loop</text>
+                    <rect x="22" y="160" width="350" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
+                    <text x="197" y="179" dominant-baseline="central" fill="#30353b">教学机制</text>
+                    <rect x="122" y="230" width="150" height="44" rx="12" fill="#e9f7ef" stroke="#8fd0ac"/>
+                    <use href="#i-check" x="138" y="242" width="20" height="20" class="pi" color="#1f6b45"/>
+                    <text x="208" y="252" dominant-baseline="central" fill="#1f6b45">真实掌握度</text>
+                    <rect x="400" y="86" width="186" height="160" rx="12" fill="#f4eefb" stroke="#b39ddb" stroke-dasharray="5 4"/>
+                    <text x="493" y="107" dominant-baseline="central" fill="#5b3a9e" font-size="19" font-weight="700">自进化</text>
+                  </g>
+                  <g font-size="16" fill="#555b63" text-anchor="middle">
+                    <text x="134" y="125" dominant-baseline="central">讲题 / 出题</text>
+                    <text x="316" y="125" dominant-baseline="central">通用任务</text>
+                    <text x="197" y="199" dominant-baseline="central">五级提示 · BKT · 延迟复测</text>
+                  </g>
+                  <g font-size="17" fill="#5e5478" text-anchor="middle">
+                    <text x="493" y="131" dominant-baseline="central">失败轨迹诊断</text>
+                    <text x="493" y="152" dominant-baseline="central">失败族聚类</text>
+                    <text x="493" y="173" dominant-baseline="central">Planning · Action ·</text>
+                    <text x="493" y="194" dominant-baseline="central">Memory 三层组合</text>
+                    <text x="493" y="215" dominant-baseline="central">分层重放筛选</text>
+                    <text x="493" y="236" dominant-baseline="central">剪枝验证 → 最小架构</text>
+                  </g>
+                </svg>
+                <div class="tech-metrics">
+                  <div class="stat-grid">
+                    <div class="stat-big"><span class="stat-big-label">pass@5</span><span class="stat-big-value">1.00</span></div>
+                    <div class="stat-big"><span class="stat-big-label">pass<sup>5</sup></span><span class="stat-big-value">0.9167</span></div>
+                  </div>
+                  <div class="stat-note">虚假掌握率降低 <b>46.7%</b>，硬校验 188 / 188 通过</div>
                 </div>
-                <div class="stat-card-note">虚假掌握率降低 <b>46.7%</b>，硬校验 188 / 188 通过</div>
               </div>
             </div>
-            <div class="project-info">
+<div class="project-info">
               <p class="project-line"><span class="project-title">EvoHarness：教育辅导的 Agent Harness</span><span class="project-links-inline">[<a href="https://github.com/hexuanJ/evo-harness" target="_blank" rel="noopener">代码</a>]</span><span class="project-date">2026.09 – 至今</span></p>
               <p class="project-keywords">关键词：Agent Harness、Agent Loop、BKT、Harness 自进化、pass@k / pass<sup>k</sup></p>
               <ul class="project-detail">
@@ -322,6 +416,75 @@
               </ul>
             </div>
           </li>
+
+          <li class="project-item reveal-item">
+            <div class="project-figure">
+              <div class="tech-card">
+                <div class="tech-card-title">文生图流程（Stable Diffusion）</div>
+                <svg class="tech-pipeline" viewBox="0 0 600 304" role="img" aria-label="Stable Diffusion 流程：文本提示经 CLIP 文本编码器以交叉注意力注入 U-Net；纯噪声经 U-Net 的 DDIM 去噪（50 步）后由 VAE 解码器生成图像；输入图像也可经 VAE 编码器进入 U-Net，完成图生图与图像修复；图像重建另引入 Flux Kontext（MM-DiT 与 Rectified Flow）。">
+                  <defs><marker id="arr-t3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker><marker id="arr-t3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c98a3a"/></marker></defs>
+                  <g stroke="#7b8494" stroke-width="1.6" fill="none">
+                    <line x1="134" y1="36" x2="166" y2="36" marker-end="url(#arr-t3)"/>
+                    <line x1="285" y1="58" x2="285" y2="96" marker-end="url(#arr-t3)"/>
+                    <line x1="134" y1="125" x2="166" y2="125" marker-end="url(#arr-t3)"/>
+                    <line x1="400" y1="125" x2="434" y2="125" marker-end="url(#arr-t3)"/>
+                    <line x1="508" y1="150" x2="508" y2="182" marker-end="url(#arr-t3)"/>
+                  </g>
+                  <g stroke="#c98a3a" stroke-width="1.6" fill="none" stroke-dasharray="5 4">
+                    <path d="M310 206 H355 V154" marker-end="url(#arr-t3b)"/>
+                    <line x1="74" y1="226" x2="74" y2="246" marker-end="url(#arr-t3b)"/>
+                  </g>
+                  <g font-size="20" text-anchor="middle">
+                    <rect x="14" y="14" width="120" height="44" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
+                    <use href="#i-text" x="28" y="26" width="20" height="20" class="pi" color="#b7791f"/>
+                    <text x="86" y="36" dominant-baseline="central" fill="#7a4f12">文本提示</text>
+                    <rect x="170" y="14" width="230" height="44" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <text x="285" y="36" dominant-baseline="central" fill="#30353b">CLIP 文本编码器</text>
+                    <rect x="14" y="100" width="120" height="50" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
+                    <use href="#i-noise" x="28" y="115" width="20" height="20" class="pi" color="#b7791f"/>
+                    <text x="88" y="125" dominant-baseline="central" fill="#7a4f12">纯噪声 <tspan font-style="italic">z</tspan><tspan font-size="13" dy="5">T</tspan></text>
+                    <rect x="170" y="100" width="230" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
+                    <text x="285" y="119" dominant-baseline="central" fill="#30353b">U-Net 去噪</text>
+                    <rect x="438" y="100" width="140" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <text x="508" y="125" dominant-baseline="central" fill="#30353b">VAE 解码器</text>
+                    <rect x="438" y="186" width="140" height="40" rx="12" fill="#e9f7ef" stroke="#8fd0ac"/>
+                    <use href="#i-image" x="452" y="196" width="20" height="20" class="pi" color="#1f6b45"/>
+                    <text x="521" y="206" dominant-baseline="central" fill="#1f6b45">生成图像</text>
+                    <rect x="14" y="186" width="120" height="40" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
+                    <use href="#i-image" x="28" y="196" width="20" height="20" class="pi" color="#b7791f"/>
+                    <text x="86" y="206" dominant-baseline="central" fill="#7a4f12">输入图像</text>
+                    <rect x="170" y="186" width="140" height="40" rx="10" fill="#fff" stroke="#8a93a3"/>
+                    <text x="240" y="206" dominant-baseline="central" fill="#30353b">VAE 编码器</text>
+                    <rect x="14" y="250" width="564" height="40" rx="12" fill="#f4eefb" stroke="#b39ddb"/>
+                    <use href="#i-route" x="30" y="260" width="20" height="20" class="pi" color="#5b3a9e"/>
+                    <text x="306" y="270" dominant-baseline="central" fill="#5b3a9e" font-size="17">图像重建：Flux Kontext（MM-DiT · Rectified Flow）</text>
+                  </g>
+                  <g font-size="15" fill="#6b7177">
+                    <text x="297" y="77" dominant-baseline="central">交叉注意力</text>
+                    <text x="365" y="170" dominant-baseline="central">img2img · inpainting</text>
+                  </g>
+                  <text x="285" y="138" font-size="16" fill="#555b63" text-anchor="middle" dominant-baseline="central">DDIM 采样 · 50 步</text>
+                </svg>
+                <div class="tech-metrics">
+                  <div class="stat-grid">
+                    <div class="stat-big"><span class="stat-big-label">DDIM 采样步数</span><span class="stat-big-value stat-big-value-text">1000 → 50</span></div>
+                    <div class="stat-big"><span class="stat-big-label">跨模态生成</span><span class="stat-big-value stat-big-value-text">文本 → 图像</span></div>
+                  </div>
+                  <div class="stat-note">图像重建引入 Flux Kontext（MM-DiT + Rectified Flow），质量优于 SD</div>
+                </div>
+              </div>
+            </div>
+<div class="project-info">
+              <p class="project-line"><span class="project-title">基于多模态生成的 Stable Diffusion 模型</span><span class="project-links-inline">[<a href="https://github.com/hexuanJ/DM" target="_blank" rel="noopener">代码</a>]</span></p>
+              <p class="project-keywords">关键词：Diffusion Model、Stable Diffusion、VAE、U-Net、CLIP、DDIM、Flux Kontext、MM-DiT、Rectified Flow</p>
+              <ul class="project-detail">
+                <li><b>简介：</b>采用 VAE 与 U-Net 去噪网络，结合 CLIP 文本编码器，完成跨模态文本生成图像等任务（文生图、图生图、图像修复）。</li>
+                <li><b>推理优化：</b>采用 DDIM 等采样算法，将生成步数从原始 1000 步减少至 50 步。</li>
+                <li><b>图像重建：</b>引入 Flux Kontext 模型（MM-DiT 结构与 Rectified Flow），重构图像质量优于 SD 等传统方法。</li>
+              </ul>
+            </div>
+          </li>
+
         </ul>
       </section>
 
@@ -341,7 +504,7 @@
           <li class="reveal-item"><b>语言：</b>Python、C++、MATLAB、LaTeX</li>
           <li class="reveal-item"><b>框架与工具：</b>PyTorch、Scikit-learn、Pandas、NumPy、Git、PyCharm、VS Code、Trae</li>
           <li class="reveal-item"><b>LLM Agent 与 Agentic RL：</b>GRPO、SFT、DPO、动作级信用分配、工具调用、Agent Harness / Agent Loop</li>
-          <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Flow Matching、UNet、AdaLN-Zero、Concat Attention</li>
+          <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Stable Diffusion、Flow Matching、U-Net、CLIP、DDIM、AdaLN-Zero、Concat Attention</li>
           <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK、RBF 插值、68 关键点</li>
           <li class="reveal-item"><b>英语：</b>CET-6（452）、CET-4（501）</li>
         </ul>
