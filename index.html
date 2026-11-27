@@ -1,654 +1,409 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>主页</title>
-		<link href="css/bootstrap.css" rel='stylesheet' type='text/css' />
-		<!-- jQuery -->
-		<script src="js/jquery.min.js"></script>
-		 <!-- Custom Theme files -->
-		<link href="css/style.css" rel='stylesheet' type='text/css' />
-		<!-- 新增：Font Awesome图标库 -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-		<link rel="shortcut icon" href="images/fav-icon.png" />	
-   		 <!-- Custom Theme files -->
-   		  <!---- start-smoth-scrolling---->
-		<script type="text/javascript" src="js/move-top.js"></script>
-		<script type="text/javascript" src="js/easing.js"></script>
-		<script type="text/javascript">
-			jQuery(document).ready(function($) {
-				$(".scroll").click(function(event){		
-					event.preventDefault();
-					$('html,body').animate({scrollTop:$(this.hash).offset().top},1000);
-				});
-			});
-		</script>
-		 <!---- start-smoth-scrolling---->
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-		</script>
-		<!----webfonts--->
-		<!---<link href='http://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900' rel='stylesheet' type='text/css'>--->
-		<!---//webfonts--->
-		<!----start-top-nav-script---->
-		<script>
-			$(function() {
-				var pull 		= $('#pull');
-					menu 		= $('nav ul');
-					menuHeight	= menu.height();
-				$(pull).on('click', function(e) {
-					e.preventDefault();
-					menu.slideToggle();
-				});
-				$(window).resize(function(){
-	        		var w = $(window).width();
-	        		if(w > 320 && menu.is(':hidden')) {
-	        			menu.removeAttr('style');
-	        		}
-	    		});
-			});
-		</script>
-		<!----//End-top-nav-script---->
-		<style>
-			/* 音乐播放器样式 - 简化版 */
-			.music-player {
-				position: fixed;
-				top: 20px;
-				right: 20px;
-				z-index: 1000;
-			}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-			.music-icon {
-				width: 50px;
-				height: 50px;
-				background: rgba(212, 165, 165, 0.9);
-				border-radius: 50%;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				cursor: pointer;
-				transition: all 0.3s ease;
-				border: 2px solid #8b4513;
-				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-			}
+  <!-- ==================== 站点信息 ====================
+       发布到其他地址时，把 https://hexuanj.github.io/ 全局替换成你的最终网址 -->
+  <title>贾宣合 | 个人主页</title>
+  <meta name="description" content="贾宣合，西安交通大学数学与统计学院硕士研究生，研究方向为 AIGC、大语言模型（LLM）与 Agent；本科毕业于新疆大学数学与应用数学专业，以第一作者在 Applied Mathematics and Computation 发表论文。">
+  <meta name="author" content="贾宣合">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hexuanj.github.io/">
 
-			.music-icon:hover {
-				background: rgba(212, 165, 165, 1);
-				transform: scale(1.1);
-				box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-			}
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://hexuanj.github.io/">
+  <meta property="og:title" content="贾宣合 | 个人主页">
+  <meta property="og:description" content="西安交通大学数学与统计学院硕士研究生，研究方向为 AIGC、LLM 与 Agent。">
+  <meta property="og:image" content="https://hexuanj.github.io/assets/images/avatar-2x.jpg">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="贾宣合的照片">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="贾宣合 | 个人主页">
+  <meta name="twitter:description" content="西安交通大学数学与统计学院硕士研究生，研究方向为 AIGC、LLM 与 Agent。">
+  <meta name="twitter:image" content="https://hexuanj.github.io/assets/images/avatar-2x.jpg">
 
-			.music-icon i {
-				color: white;
-				font-size: 1.3rem;
-			}
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
 
-			.music-icon.playing {
-				animation: pulse 1.5s ease-in-out infinite;
-				background: #d4a5a5;
-			}
+  <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="./script.js" defer></script>
 
-			@keyframes pulse {
-				0%, 100% { 
-					transform: scale(1); 
-					box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-				}
-				50% { 
-					transform: scale(1.05); 
-					box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
-				}
-			}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://hexuanj.github.io/#profilepage",
+        "url": "https://hexuanj.github.io/",
+        "dateModified": "2026-11-28",
+        "mainEntity": { "@id": "https://hexuanj.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://hexuanj.github.io/#person",
+        "name": "贾宣合",
+        "alternateName": "Xuanhe Jia",
+        "url": "https://hexuanj.github.io/",
+        "image": "https://hexuanj.github.io/assets/images/avatar-2x.jpg",
+        "email": "mailto:17763221787@163.com",
+        "sameAs": ["https://github.com/hexuanJ"],
+        "jobTitle": "硕士研究生",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "西安交通大学",
+          "department": "数学与统计学院",
+          "url": "https://www.xjtu.edu.cn/"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "新疆大学",
+          "url": "https://www.xju.edu.cn/"
+        },
+        "knowsAbout": ["AIGC", "LLM Agent", "Agentic RL", "GRPO", "Face Restoration", "Diffusion Model", "Flow Matching", "Digital Human", "Graph Coloring"]
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "The list r-hued coloring of P5-free graph",
+        "author": [
+          { "@id": "https://hexuanj.github.io/#person" },
+          { "@type": "Person", "name": "Fengxia Liu" },
+          { "@type": "Person", "name": "Baiyun Ji" },
+          { "@type": "Person", "name": "Zihang Zhao" }
+        ],
+        "publication": { "@type": "Periodical", "name": "Applied Mathematics and Computation" },
+        "volume": "511",
+        "pagination": "129742",
+        "sameAs": "https://doi.org/10.1016/j.amc.2025.129742"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- 图标库（内联 SVG，不依赖外部 CDN） -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3 18h18M2 21h20"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3.1l1.5 4.5-2.1 1.6a11.5 11.5 0 0 0 5.8 5.8l1.6-2.1L21 14.3v3.1a2.2 2.2 0 0 1-2.4 2.2A17 17 0 0 1 4.4 5.4 2.2 2.2 0 0 1 6.6 3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  </svg>
 
-			@media (max-width: 768px) {
-				.music-player {
-					top: 15px;
-					right: 15px;
-				}
-				
-				.music-icon {
-					width: 45px;
-					height: 45px;
-				}
-				
-				.music-icon i {
-					font-size: 1.1rem;
-				}
-			}
+  <a class="skip-link" href="#biography">跳到主要内容</a>
 
-			/* 相册样式 */
-			* {
-				margin: 0;
-				padding: 0;
-				box-sizing: border-box;
-			}
-			
-			.photo-gallery {
-				padding: 40px 0;
-			}
-			
-			.gallery-title {
-				text-align: center;
-				margin-bottom: 40px;
-			}
-			
-			.gallery-title h2 {
-				color: #8b4513;
-				font-size: 2rem;
-				margin-bottom: 10px;
-			}
-			
-			.gallery-title p {
-				color: #a05252;
-				font-size: 1.1rem;
-			}
-			
-			.slider-container {
-				position: relative;
-				max-width: 800px;
-				margin: 0 auto;
-				overflow: hidden;
-				border-radius: 15px;
-				box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-			}
-			
-			.slides-wrapper {
-				display: flex;
-				transition: transform 0.5s ease-in-out;
-			}
-			
-			.slide {
-				min-width: 100%;
-				position: relative;
-			}
-			
-			.slide img {
-				width: 100%;
-				height: 500px;
-				object-fit: cover;
-				display: block;
-			}
+  <!-- ==================== 顶部导航 ==================== -->
+  <nav class="top-nav" aria-label="页面导航">
+    <div class="top-nav-inner">
+      <a class="masthead-name" href="#biography">贾宣合</a>
+      <div class="top-nav-links">
+        <a href="#biography">关于我</a>
+        <a href="#news">动态</a>
+        <a href="#education">教育背景</a>
+        <a href="#experience">实习经历</a>
+        <a href="#publications">论文</a>
+        <a href="#projects">项目经历</a>
+        <a href="#awards">荣誉奖项</a>
+        <a href="#skills">专业技能</a>
+      </div>
+    </div>
+  </nav>
 
-			.slide-caption {
-				position: absolute;
-				bottom: 0;
-				left: 0;
-				right: 0;
-				background: linear-gradient(transparent, rgba(0,0,0,0.7));
-				color: white;
-				padding: 20px;
-				text-align: center;
-			}
-			
-			.slide-caption h3 {
-				margin: 0 0 5px 0;
-				font-size: 24px;
-				font-weight: 600;
-			}
-			
-			.slide-caption p {
-				margin: 0;
-				font-size: 16px;
-				opacity: 0.9;
-			}
-			
-			.nav-btn {
-				position: absolute;
-				top: 50%;
-				transform: translateY(-50%);
-				background: rgba(0,0,0,0.5);
-				color: white;
-				border: none;
-				width: 50px;
-				height: 50px;
-				border-radius: 50%;
-				font-size: 24px;
-				cursor: pointer;
-				z-index: 10;
-				transition: all 0.3s ease;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-			
-			.nav-btn:hover {
-				background: rgba(0,0,0,0.8);
-				transform: translateY(-50%) scale(1.1);
-			}
-			
-			.prev-btn {
-				left: 20px;
-			}
-			
-			.next-btn {
-				right: 20px;
-			}
-			
-			.dots-container {
-				position: absolute;
-				bottom: 20px;
-				left: 0;
-				right: 0;
-				display: flex;
-				justify-content: center;
-				gap: 10px;
-				z-index: 10;
-			}
-			
-			.dot {
-				width: 12px;
-				height: 12px;
-				border-radius: 50%;
-				background: rgba(255,255,255,0.5);
-				cursor: pointer;
-				transition: background 0.3s;
-			}
-			
-			.dot.active {
-				background: white;
-			}
-			
-			.dot:hover {
-				background: rgba(255,255,255,0.8);
-			}
-			
-			.photo-counter {
-				position: absolute;
-				top: 20px;
-				right: 20px;
-				background: rgba(0,0,0,0.5);
-				color: white;
-				padding: 5px 10px;
-				border-radius: 15px;
-				font-size: 14px;
-				z-index: 10;
-			}
-			
-			.photo-info {
-				text-align: center;
-				margin-top: 20px;
-				padding: 0 20px;
-			}
-			
-			.photo-info h3 {
-				color: #8b4513;
-				margin-bottom: 10px;
-			}
-			
-			.photo-info p {
-				color: #a05252;
-				max-width: 600px;
-				margin: 0 auto;
-			}
-			
-			@media (max-width: 768px) {
-				.slide img {
-					height: 400px;
-				}
-				
-				.nav-btn {
-					width: 40px;
-					height: 40px;
-					font-size: 20px;
-				}
-				
-				.slide-caption h3 {
-					font-size: 20px;
-				}
-				
-				.slide-caption p {
-					font-size: 14px;
-				}
-			}
-			
-			@media (max-width: 480px) {
-				.slide img {
-					height: 300px;
-				}
-				
-				.nav-btn {
-					width: 35px;
-					height: 35px;
-					font-size: 18px;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<!-- 音乐播放器 - 修改后的版本 -->
-		<div class="music-player">
-			<div class="music-icon" id="musicControl">
-				<i class="fas fa-music" id="musicIcon"></i>
-			</div>
-			<!-- 音频元素 - 请将src替换为您的音频文件路径 -->
-			<audio id="bgMusic" loop>
-				<source src="images/your-music.mp3" type="audio/mpeg">
-				您的浏览器不支持音频元素。
-			</audio>
-		</div>
+  <div class="layout-wrapper">
+    <!-- ==================== 左侧个人卡片 ==================== -->
+    <aside class="sidebar">
+      <div class="profile-avatar">
+        <img src="./assets/images/avatar-2x.jpg" srcset="./assets/images/avatar.jpg 1x, ./assets/images/avatar-2x.jpg 2x" alt="贾宣合的照片" width="300" height="400" fetchpriority="high">
+      </div>
+      <div class="profile-name">贾宣合</div>
+      <div class="profile-alt-name">Xuanhe Jia</div>
+      <p class="profile-bio">西安交通大学数学与统计学院硕士研究生，研究方向为 AIGC、LLM 与 Agent。</p>
+      <ul class="profile-meta">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>西安，中国</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg><span>西安交通大学</span></li>
+        <li><a href="mailto:17763221787@163.com" title="发送邮件"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>17763221787@163.com</span></a></li>
+        <li><a href="tel:+8617763221787" title="拨打电话"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>17763221787</span></a></li>
+        <li><a href="./assets/Jia_Xuanhe_Resume.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>简历（PDF）</span></a></li>
+        <li><a href="https://github.com/hexuanJ" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
+      </ul>
+    </aside>
 
-		<!----- start-header---->
-			<div id="home" class="header">
-					<div class="top-header">
-						<div class="container">
-						<div class="logo">
-							<a href="index.html"><img src="images/logo.png" title="yellow" /></a>
-						</div>
-						<!----start-top-nav---->
-						 <nav class="top-nav">
-							<ul class="top-nav">
-								<li class="active"><a href="index.html">Home </a></li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="services.html">Services</a></li>
-								<li><a href="portfolio.html">Portfolio</a></li>
-								<li><a href="contact.html">Contact</a></li>
-								<div class="clearfix"> </div>
-							</ul>
-							<a href="#" id="pull"><img src="images/nav-icon.png" title="menu" /></a>
-						</nav>
-						<div class="clearfix"> </div>
-					</div>
-				</div>
-			</div>
-		<!----- //End-header---->
-		<!---banner---->
-		<div class="banner text-center">
-			<h1><span>贾宣合</span><br /><label>初恋 日志</label></h1>
-		</div>
-		<!---//banner---->
-		<div class="clearfix"> </div>
-		<!---welcome-note--->
-			<div class="welcome-note text-center">
-				<div class="container">
-					<h2>人生若只如初见，何事秋风悲画扇</h2>
-					<p>仅此网址，记录我的初恋时光</p>
-					<ul class="note-btns unstyled-list list-inline">
-						<li><a href="#">Lorem Ipsum</a></li>
-						<li><a href="#">Vivamus sin</a></li>
-						<div class="clearfix"> </div>
-					</ul>
-				</div>
-			</div>
-		<!--//welcome-note--->
-		<!---row1---->
-		<div class="row1">
-			<div class="container">
-				<div class="col-md-6 row1-col1">
-					<div class="col-md-3 col-icon">
-						<span class="jet"> </span>
-					</div>
-					<div class="col-md-9 col-info">
-						<h3>既见君子，云胡不喜</h3>
-						<span>相识</span>
-						<p>那年九月，辩论社招新，我作为学长去收新社员的材料。她是第一个交过来的，笑着对我说："早点交给学长，留个好印象。" 就是这句话，让我一下子记住了她
-。
-起初，她确实问题不断，从日常生活到课程学习，尤其是数学分析和高等代数，总有问不完的细节。坦白说，一开始我偶尔会觉得有些被打扰，但渐渐地，我从这些接连不断的提问里，看到了一个对知识充满渴望、性格又格外开朗的女孩
-。
-于是，我邀请她加入了我们的大创项目。她做事情非常积极，也一直在努力进步。正是在一起为目标奋斗的过程中，我们才真正变得熟悉起来
-。</p>
-						<a class="m-btn" href="#">More</a>
-					</div>
-					<div class="border-r"> </div>
-				</div>
-				<div class="col-md-6 row1-col2">
-					<div class="col-md-3 col-icon">
-						<span class="spe"> </span>
-					</div>
-					<div class="col-md-9 col-info">
-						<h3>在天愿作比翼鸟，在地愿为连理枝</h3>
-						<span>相爱</span>
-						<p>回想我们的相爱，那段日子仿佛笼罩在一层朦胧而美好的光晕里。2024年的五六月间，我们成了彼此最亲密的朋友。从清晨的问候到深夜的闲聊，从生活的琐碎到学习的困惑，我们无话不说。刷到的每一个有趣视频，都会成为互相艾特的理由。虽然是借助网络，但一根网线却让两颗心靠得越来越近。
-不知从何时起，我们有了更多的默契：相互坚持着单词打卡，每晚互道晚安，甚至隔着屏幕一起看同一部电影。就在这些平淡的日常里，一种特别的情愫悄然生长，我慢慢意识到，自己已经喜欢上了这个让我毫无保留的女孩。
-新学期伊始，我们终于从线上走到线下，相约一同出游。旅程中，她一个不小心险些摔倒，我本能地伸手将她护在怀里。那个瞬间，我能清晰地听见自己如擂鼓般的心跳，所有茫然变得确定无疑。
-之后，我便做了一件自以为有点傻却无比真诚的事——买了一只可爱的玩具狗，用它向她表明了心意。世间的告白有千般浪漫的范式，鲜花是常见的信物。但对我而言，那只"大白狗"却承载了我所有笨拙却真诚的喜欢，并且，我成功了。</p>
-						<a class="m-btn" href="#">More </a>
-					</div>
-				</div>
-				<div class="clearfix"> </div>
-			</div>
-		</div>
-		<!---row1---->
-		<!---row2---->
-		<div class="row2">
-			<div class="container">
-				<div class="row2-cols">
-					<div class="col-md-4 row2-col-divice">
-						<img src="images/row2-divices.png" title="name" />
-					</div>
-					<div class="col-md-8 row2-col-info">
-						<h3>宜言饮酒，与子偕老。琴瑟在御，莫不静好</h3>
-						<span>相守</span>
-						<p>相守的时光里，爱情渐渐融进了日常。从一开始她不好意思让我帮她背包，到后来我很自然地接过包拎在手中，她的手轻轻牵着我的手，凉凉的，握起来很舒服。
-我们常一起学习，一起泡图书馆，也时常会有争执，但都在慢慢磨合中更懂彼此。她就是那个愿意早起陪我的女孩，满眼都是我的女孩，有点小脾气，却也格外可爱。我的第一套睡衣、第一个电动牙刷……都是她细心为我准备的。
-记得有段日子我特别忙，她总说想吃火锅，可我总抽不出时间。后来终于挤出几个小时，她为了省时选了最近的一家店。那晚她吃得特别开心，眼睛亮亮的。她也总是包容我的急脾气，愿意宠着我、哄着我——我想，这大概就是长相厮守该有的样子吧
-。</p>
-						<a class="r2-btn" href="#">More</a>
-					</div>
-					<div class="clearfix"> </div>
-				</div>
-			</div>
-		</div>
-		<!---row2---->
+    <!-- ==================== 右侧正文 ==================== -->
+    <main class="main-content-area" id="main">
 
-		<!-- 相册部分 -->
-		<div class="photo-gallery">
-			<div class="container">
-				<div class="gallery-title">
-					<h2>我们的美好回忆</h2>
-					<p>点击左右箭头浏览我们的照片</p>
-				</div>
-				
-				<div class="slider-container">
-					<div class="slides-wrapper">
-						<!-- 第一张照片 -->
-						<div class="slide active">
-							<img src="images/photo1.jpg" alt="我们的第一张合照">
-							<div class="slide-caption">
-								<h3>我们的第一张合照</h3>
-								<p>2024年5月</p>
-							</div>
-							<div class="photo-counter">1/4</div>
-						</div>
-						
-						<!-- 第二张照片 -->
-						<div class="slide">
-							<img src="images/photo2.jpg" alt="一起旅行的美好时光">
-							<div class="slide-caption">
-								<h3>一起旅行的美好时光</h3>
-								<p>难忘的旅程</p>
-							</div>
-							<div class="photo-counter">2/4</div>
-						</div>
-						
-						<!-- 第三张照片 -->
-						<div class="slide">
-							<img src="images/photo3.jpg" alt="平凡的日常">
-							<div class="slide-caption">
-								<h3>平凡的日常</h3>
-								<p>不平凡的记忆</p>
-							</div>
-							<div class="photo-counter">3/4</div>
-						</div>
-						
-						<!-- 第四张照片 -->
-						<div class="slide">
-							<img src="images/photo4.jpg" alt="特别的瞬间">
-							<div class="slide-caption">
-								<h3>那些特别的瞬间</h3>
-								<p>永远珍藏</p>
-							</div>
-							<div class="photo-counter">4/4</div>
-						</div>
-					</div>
-					
-					<!-- 导航箭头 -->
-					<button class="nav-btn prev-btn">&#10094;</button>
-					<button class="nav-btn next-btn">&#10095;</button>
-					
-					<!-- 指示点 -->
-					<div class="dots-container">
-						<span class="dot active" data-index="0"></span>
-						<span class="dot" data-index="1"></span>
-						<span class="dot" data-index="2"></span>
-						<span class="dot" data-index="3"></span>
-					</div>
-				</div>
-				
-				<div class="photo-info">
-					<h3>珍贵回忆</h3>
-					<p>这些照片记录了我们在一起的点点滴滴，每一张都承载着美好的回忆。从初次相遇到相知相守，这些瞬间将永远留在我们心中。</p>
-				</div>
-			</div>
-		</div>
+      <section id="biography" aria-labelledby="biography-title">
+        <h2 id="biography-title"><span class="section-emoji" aria-hidden="true">👋</span>关于我</h2>
+        <p class="reveal-item">欢迎来到我的个人主页！我是 <b>贾宣合</b>，目前就读于<a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>数学与统计学院（2026.09 – 2029.06），研究方向为 <b>AIGC</b>、<b>大语言模型（LLM）</b> 与 <b>Agent</b>。本科毕业于<a href="https://www.xju.edu.cn/" target="_blank" rel="noopener">新疆大学</a>数学与系统科学学院数学与应用数学专业（国家理科基地班），专业排名 4/120，GPA 4.14/5。</p>
+        <p class="reveal-item">我的工作主要围绕两个方向展开。在 <b>LLM Agent 与 Agentic RL</b> 方向，我构建了长程购物智能体，打通“教师蒸馏 → SFT → 在线 GRPO”的后训练流程，并独立实现了可自我进化的教育辅导 Agent Harness（EvoHarness）；在 <b>视觉生成模型</b> 方向，我以第一作者身份提出参考图引导的单步人脸复原模型（ICCV 在投），并在实习中构建了基于流匹配的说话脸系统与 FLAME 数字人面部编辑流程。本科期间，我以第一作者身份在 <i>Applied Mathematics and Computation</i> 发表了图论方向（图的 <i>r</i>-hued 染色）的研究论文。</p>
+        <p class="reveal-item">如有实习、科研合作或交流的想法，欢迎随时通过邮箱联系我。</p>
+      </section>
 
-		<!---copy-right--->
-		<div class="copy-right text-center">
-			<p>Copyright &copy; 2014.Company name All rights reserved.<a target="_blank" href="https://www.toymoban.com/htmlmoban/">&#x7F51;&#x9875;&#x6A21;&#x677F;</a></p>
-			<script type="text/javascript">
-				$(document).ready(function() {
-					$().UItoTop({ easingType: 'easeOutQuart' });
-				});
-			</script>
-			<a href="#" id="toTop" style="display: block;"> <span id="toTopHover" style="opacity: 1;"> </span></a>
-		</div>
-		<!---//copy-right--->
-	
-		<!-- 相册轮播脚本 -->
-		<script>
-			document.addEventListener('DOMContentLoaded', function() {
-				const slides = document.querySelectorAll('.slide');
-				const dots = document.querySelectorAll('.dot');
-				const prevBtn = document.querySelector('.prev-btn');
-				const nextBtn = document.querySelector('.next-btn');
-				const slidesWrapper = document.querySelector('.slides-wrapper');
-				let currentIndex = 0;
-				let slideInterval;
-				
-				// 更新幻灯片位置
-				function updateSlidePosition() {
-					slidesWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
-					
-					// 更新指示点
-					dots.forEach((dot, index) => {
-						dot.classList.toggle('active', index === currentIndex);
-					});
-					
-					// 更新照片计数器
-					document.querySelectorAll('.photo-counter').forEach((counter, index) => {
-						counter.textContent = `${index + 1}/${slides.length}`;
-					});
-				}
-				
-				// 显示下一张幻灯片
-				function nextSlide() {
-					currentIndex = (currentIndex + 1) % slides.length;
-					updateSlidePosition();
-				}
-				
-				// 显示上一张幻灯片
-				function prevSlide() {
-					currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-					updateSlidePosition();
-				}
-				
-				// 初始化轮播图
-				function initSlider() {
-					// 设置初始位置
-					updateSlidePosition();
-					
-					// 添加事件监听器
-					prevBtn.addEventListener('click', prevSlide);
-					nextBtn.addEventListener('click', nextSlide);
-					
-					// 添加指示点点击事件
-					dots.forEach(dot => {
-						dot.addEventListener('click', function() {
-							currentIndex = parseInt(this.getAttribute('data-index'));
-							updateSlidePosition();
-						});
-					});
-					
-					// 添加键盘导航
-					document.addEventListener('keydown', function(e) {
-						if (e.key === 'ArrowLeft') prevSlide();
-						if (e.key === 'ArrowRight') nextSlide();
-					});
-					
-					// 自动轮播
-					startAutoSlide();
-					
-					// 鼠标悬停时暂停自动轮播
-					const sliderContainer = document.querySelector('.slider-container');
-					sliderContainer.addEventListener('mouseenter', () => {
-						clearInterval(slideInterval);
-					});
-					
-					sliderContainer.addEventListener('mouseleave', () => {
-						startAutoSlide();
-					});
-				}
-				
-				// 开始自动轮播
-				function startAutoSlide() {
-					clearInterval(slideInterval);
-					slideInterval = setInterval(nextSlide, 5000);
-				}
-				
-				// 初始化轮播图
-				initSlider();
-			});
-		</script>
+      <section id="news" aria-labelledby="news-title">
+        <h2 id="news-title"><span class="section-emoji" aria-hidden="true">🔥</span>动态</h2>
+        <ul class="news-list">
+          <li class="reveal-item"><time datetime="2026-09">[2026.09]</time>进入西安交通大学数学与统计学院攻读硕士，研究方向为 AIGC、LLM 与 Agent。</li>
+          <li class="reveal-item"><time datetime="2026-09">[2026.09]</time>启动 EvoHarness 项目：面向教育辅导的 Agent Harness，针对 AI 辅导中的“虚假掌握”问题实现 harness 自进化。</li>
+          <li class="reveal-item"><time datetime="2026-08">[2026.08]</time>启动基于 Agentic RL 的长程购物智能体项目，将严格购买成功率从 64.5% 提升至 75.0%。</li>
+          <li class="reveal-item"><time datetime="2026-07">[2026.07]</time>完成北京与爱为舞科技有限公司数字人算法实习（2026.03 – 2026.07）。</li>
+          <li class="reveal-item"><time datetime="2026-06">[2026.06]</time>本科毕业于新疆大学数学与应用数学专业（国家理科基地班），专业排名 4/120，GPA 4.14/5。</li>
+          <li class="reveal-item"><time datetime="2026-03">[2026.03]</time>开展第一作者论文 <i>Reference-Guided One-Step Face Restoration with LQ Fusion</i> 的研究工作（ICCV 在投）。</li>
+          <li class="reveal-item"><time datetime="2025-09">[2025.09]</time>🎉 第一作者论文 <i>The list <i>r</i>-hued coloring of <i>P</i><sub>5</sub>-free graph</i> 被 <i>Applied Mathematics and Computation</i> 接收。</li>
+        </ul>
+      </section>
 
-		<!-- 音乐播放器脚本 - 修改后的版本 -->
-		<script>
-			document.addEventListener('DOMContentLoaded', function() {
-				const musicControl = document.getElementById('musicControl');
-				const musicIcon = document.getElementById('musicIcon');
-				const bgMusic = document.getElementById('bgMusic');
-				
-				let isPlaying = false;
-				
-				// 设置初始音量为50%
-				bgMusic.volume = 0.5;
-				
-				// 点击音乐图标控制播放/暂停
-				musicControl.addEventListener('click', function(e) {
-					e.preventDefault();
-					e.stopPropagation();
-					
-					if (isPlaying) {
-						// 暂停音乐
-						bgMusic.pause();
-						musicControl.classList.remove('playing');
-						musicIcon.className = 'fas fa-music';
-						isPlaying = false;
-					} else {
-						// 播放音乐
-						const playPromise = bgMusic.play();
-						
-						if (playPromise !== undefined) {
-							playPromise.then(() => {
-								musicControl.classList.add('playing');
-								musicIcon.className = 'fas fa-pause';
-								isPlaying = true;
-							}).catch(error => {
-								console.log("播放失败:", error);
-								alert("音频播放失败，请检查音频文件路径是否正确");
-							});
-						}
-					}
-				});
-				
-				// 处理音频加载错误
-				bgMusic.addEventListener('error', function() {
-					console.error("音频加载错误，请检查文件路径");
-					musicControl.style.opacity = '0.5';
-					musicControl.style.cursor = 'not-allowed';
-				});
-				
-				// 音频加载成功
-				bgMusic.addEventListener('loadeddata', function() {
-					console.log("音频已加载，可以播放");
-				});
-			});
-		</script>
-	</body>
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title"><span class="section-emoji" aria-hidden="true">🎓</span>教育背景</h2>
+        <ul class="ref-list">
+          <li class="ref-item reveal-item">
+            <img class="ref-logo" src="./assets/images/logo-xjtu.png" alt="" width="240" height="240" loading="lazy" decoding="async">
+            <div class="ref-body">
+              <div class="ref-head"><a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener"><strong>西安交通大学</strong></a>（985 / 211）| 学术型硕士</div>
+              <div class="ref-date">2026.09 – 2029.06 <span class="ref-mode">| 在读</span></div>
+              <ul class="ref-detail">
+                <li>数学与统计学院</li>
+                <li>研究方向：AIGC、LLM、Agent</li>
+              </ul>
+            </div>
+          </li>
+          <li class="ref-item reveal-item">
+            <img class="ref-logo" src="./assets/images/logo-xju.png" alt="" width="240" height="240" loading="lazy" decoding="async">
+            <div class="ref-body">
+              <div class="ref-head"><a href="https://www.xju.edu.cn/" target="_blank" rel="noopener"><strong>新疆大学</strong></a>（211）| 本科</div>
+              <div class="ref-date">2022.09 – 2026.06</div>
+              <ul class="ref-detail">
+                <li>数学与系统科学学院 · 数学与应用数学（国家理科基地班）</li>
+                <li>专业排名 4/120，GPA 4.14 / 5</li>
+                <li>科研训练：自治区级大学生创新训练计划《图的 <i>r</i>-hued 染色问题的研究》（导师：刘凤霞教授）</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title"><span class="section-emoji" aria-hidden="true">💼</span>实习经历</h2>
+        <ul class="ref-list">
+          <li class="ref-item reveal-item">
+            <img class="ref-logo" src="./assets/images/logo-aixue.png" alt="" width="112" height="112" loading="lazy" decoding="async">
+            <div class="ref-body">
+              <div class="ref-head"><a href="https://www.aitutor100.com/" target="_blank" rel="noopener"><strong>北京与爱为舞科技有限公司</strong></a> | 数字人算法实习生</div>
+              <div class="ref-date">2026.03 – 2026.07 <span class="ref-mode">| 北京</span></div>
+              <ul class="ref-detail">
+                <li><b>方向：</b>数字人、人脸编辑、Diffusion Model</li>
+                <li><b>2D 数字人：</b>构建基于流匹配的“单图 + 语音”说话脸系统。针对唇音一致性等问题，创新性地将 3D 空间约束注入 2D 生成管线：利用 SMIRK 提取姿态与表情先验，构建隐式动作迁移训练数据；微调阶段设计基于 68 关键点口部区域 Mask 的 Pose Latent（强条件注入），提升帧间时序一致性与唇音对齐精度。</li>
+                <li><b>3D 数字人：</b>针对人脸表示 FLAME，设计口部加权优化，实现顶点到系数的拟合；结合 RBF 插值，实现 FLAME 顶点与 51 维 ARKit 权重的双向映射，将标准 ARKit 迁移至个性化角色，实现面部可编辑。</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-title">
+        <h2 id="publications-title"><span class="section-emoji" aria-hidden="true">📝</span>论文</h2>
+        <div class="pub-list">
+          <div class="pub-item reveal-item">
+            <!-- 论文公开后，可以把这张示意图换成论文的框架图：<img src="./assets/images/xxx.png" alt="..."> -->
+            <figure class="pub-figure">
+              <svg viewBox="0 0 600 330" role="img" aria-label="方法示意：任意数量的参考图经参考编码器得到 ID Token 与细节 Token；LQ 输入经高斯扰动后与其一起送入 UNet 主干，LQ 融合分支同时注入 LQ 特征残差，单步输出复原图。">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker>
+                  <marker id="arrow-lq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c98a3a"/></marker>
+                </defs>
+                <g font-size="21" text-anchor="middle">
+                  <!-- 参考图分支 -->
+                  <rect x="18" y="44" width="114" height="46" rx="12" fill="#eef3fe" stroke="#9db9ee"/>
+                  <text x="75" y="67" dominant-baseline="central" fill="#274a8a">参考图 ×N</text>
+                  <line x1="132" y1="67" x2="164" y2="67" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow)"/>
+                  <rect x="168" y="44" width="126" height="46" rx="8" fill="#fff" stroke="#8a93a3"/>
+                  <text x="231" y="67" dominant-baseline="central" fill="#30353b">参考编码器</text>
+                  <line x1="294" y1="67" x2="342" y2="67" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow)"/>
+                  <rect x="346" y="44" width="104" height="46" rx="12" fill="#dbe8fd" stroke="#7ea6ec"/>
+                  <text x="398" y="67" dominant-baseline="central" fill="#1d4f9c">ID Token</text>
+                  <rect x="458" y="44" width="118" height="46" rx="12" fill="#dbe8fd" stroke="#7ea6ec"/>
+                  <text x="517" y="67" dominant-baseline="central" fill="#1d4f9c">细节 Token</text>
+                  <path d="M454 90 V136 H330 V168" fill="none" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow)"/>
+                  <!-- 主干分支 -->
+                  <rect x="18" y="184" width="114" height="46" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
+                  <text x="75" y="207" dominant-baseline="central" fill="#7a4f12">LQ 输入</text>
+                  <text x="181" y="190" font-size="18" fill="#6b7177">高斯扰动</text>
+                  <line x1="132" y1="207" x2="224" y2="207" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow)"/>
+                  <rect x="230" y="174" width="200" height="66" rx="8" fill="#fff" stroke="#59606d" stroke-width="2"/>
+                  <text x="330" y="207" dominant-baseline="central" fill="#30353b">UNet 主干</text>
+                  <line x1="430" y1="207" x2="460" y2="207" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow)"/>
+                  <rect x="464" y="184" width="114" height="46" rx="12" fill="#e9f7ef" stroke="#8fd0ac"/>
+                  <text x="521" y="207" dominant-baseline="central" fill="#1f6b45">复原图</text>
+                  <!-- LQ 融合分支 -->
+                  <path d="M75 232 V276 H330 V246" fill="none" stroke="#c98a3a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-lq)"/>
+                  <text x="345" y="276" font-size="17" text-anchor="start" dominant-baseline="central" fill="#8a5a1c">LQ 融合分支（特征残差）</text>
+                </g>
+              </svg>
+            </figure>
+            <div class="pub-text">
+              <div class="pub-title">Reference-Guided One-Step Face Restoration with LQ Fusion</div>
+              <div class="pub-meta">
+                <!-- 论文公开后可在此补全作者列表，并加上 arXiv / 项目主页 / 代码链接 -->
+                <b>贾宣合</b>（第一作者）<br>
+                <i>ICCV 在投</i> · 2026.03 – 至今
+              </div>
+              <p class="pub-tldr">面向低质量人脸复原的参考图引导端到端模型：以高斯扰动的 LQ 输入替代多步扩散采样，单步完成复原，兼顾质量与效率，并支持任意数量的参考图输入。</p>
+              <ul class="pub-detail">
+                <li><b>工作：</b>首先训练参考编码器，从参考图提取 ID Token 与细节 Token；其次构建 UNet 主干，在低分辨率层利用 AdaLN-Zero 注入 ID Token，以 Concat Attention 将参考 patch Token 注入空间条件；最后新增 LQ 融合分支，将 LQ 特征残差注入主 UNet。</li>
+                <li><b>创新点：</b>(1) 以高斯扰动 LQ 输入替代多步扩散采样，实现质量与效率兼顾；(2) 支持任意数量参考图输入。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pub-item reveal-item">
+            <!-- 已发表（Elsevier）。这里只链接 DOI；如需提供 PDF 下载，见 README「提供 AMC 论文的 PDF 下载」 -->
+            <figure class="pub-figure">
+              <svg viewBox="0 0 600 330" role="img" aria-label="示意：P5-free 图不含诱导子图 P5；右侧是一个 P5-free 二部图的 list 2-hued 染色示例，每个顶点从自己的颜色列表中选色。">
+                <defs>
+                  <marker id="arrow-amc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker>
+                </defs>
+                <!-- 禁止出现的诱导子图 P5 -->
+                <line x1="36" y1="160" x2="212" y2="160" stroke="#9aa3b2" stroke-width="2"/>
+                <g fill="#e9edf3" stroke="#7b8494" stroke-width="2">
+                  <circle cx="36" cy="160" r="15"/><circle cx="80" cy="160" r="15"/><circle cx="124" cy="160" r="15"/><circle cx="168" cy="160" r="15"/><circle cx="212" cy="160" r="15"/>
+                </g>
+                <line x1="16" y1="112" x2="232" y2="208" stroke="#d9534f" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <text x="124" y="230" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#6b7177">不含诱导子图 <tspan font-style="italic">P</tspan><tspan dy="5" font-size="12">5</tspan></text>
+                <line x1="246" y1="160" x2="280" y2="160" stroke="#7b8494" stroke-width="1.6" marker-end="url(#arrow-amc)"/>
+                <!-- 一个 P5-free 二部图（K2,3）及其 list 2-hued 染色：每个顶点旁的三个小格是它的颜色列表，实心格为所选颜色 -->
+                <g stroke="#c3c9d3" stroke-width="1.5">
+                  <line x1="366" y1="104" x2="498" y2="62"/><line x1="366" y1="104" x2="498" y2="160"/><line x1="366" y1="104" x2="498" y2="258"/>
+                  <line x1="366" y1="214" x2="498" y2="62"/><line x1="366" y1="214" x2="498" y2="160"/><line x1="366" y1="214" x2="498" y2="258"/>
+                </g>
+                <g stroke-width="2">
+                  <rect x="288" y="96" width="16" height="16" rx="3.5" fill="#4e79a7" stroke="#4e79a7"/><rect x="308" y="96" width="16" height="16" rx="3.5" fill="#fff" stroke="#59a14f"/><rect x="328" y="96" width="16" height="16" rx="3.5" fill="#fff" stroke="#b07aa1"/>
+                  <rect x="288" y="206" width="16" height="16" rx="3.5" fill="#f28e2b" stroke="#f28e2b"/><rect x="308" y="206" width="16" height="16" rx="3.5" fill="#fff" stroke="#59a14f"/><rect x="328" y="206" width="16" height="16" rx="3.5" fill="#fff" stroke="#b07aa1"/>
+                  <rect x="521" y="54" width="16" height="16" rx="3.5" fill="#59a14f" stroke="#59a14f"/><rect x="541" y="54" width="16" height="16" rx="3.5" fill="#fff" stroke="#4e79a7"/><rect x="561" y="54" width="16" height="16" rx="3.5" fill="#fff" stroke="#f28e2b"/>
+                  <rect x="521" y="152" width="16" height="16" rx="3.5" fill="#59a14f" stroke="#59a14f"/><rect x="541" y="152" width="16" height="16" rx="3.5" fill="#fff" stroke="#b07aa1"/><rect x="561" y="152" width="16" height="16" rx="3.5" fill="#fff" stroke="#4e79a7"/>
+                  <rect x="521" y="250" width="16" height="16" rx="3.5" fill="#b07aa1" stroke="#b07aa1"/><rect x="541" y="250" width="16" height="16" rx="3.5" fill="#fff" stroke="#4e79a7"/><rect x="561" y="250" width="16" height="16" rx="3.5" fill="#fff" stroke="#f28e2b"/>
+                </g>
+                <g stroke="#fff" stroke-width="2.5">
+                  <circle cx="366" cy="104" r="19" fill="#4e79a7"/>
+                  <circle cx="366" cy="214" r="19" fill="#f28e2b"/>
+                  <circle cx="498" cy="62" r="19" fill="#59a14f"/>
+                  <circle cx="498" cy="160" r="19" fill="#59a14f"/>
+                  <circle cx="498" cy="258" r="19" fill="#b07aa1"/>
+                </g>
+                <text x="432" y="304" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#6b7177">list 2-hued 染色</text>
+              </svg>
+            </figure>
+            <div class="pub-text">
+              <div class="pub-title">The list <i>r</i>-hued coloring of <i>P</i><sub>5</sub>-free graph</div>
+              <div class="pub-meta">
+                <b>Xuanhe Jia</b>, Fengxia Liu<sup>∗</sup>, Baiyun Ji, Zihang Zhao<br>
+                <span class="pub-note">第一作者 · ∗ 通讯作者</span><br>
+                <i>Applied Mathematics and Computation</i>（中科院 2 区），511 (2026) 129742<br>
+                <a href="https://doi.org/10.1016/j.amc.2025.129742" target="_blank" rel="noopener">DOI</a>
+              </div>
+              <p class="pub-tldr">研究 P<sub>5</sub>-free 图的 list <i>r</i>-hued 染色：证明连通 P<sub>5</sub>-free 二部图的 list <i>r</i>-hued 色数不超过 max{2<i>r</i>, <i>s</i> + 1}（<i>s</i> 为较小一侧的顶点数）；并证明当 <i>r</i> ≤ 3 时，连通 P<sub>5</sub>-free 图的 list <i>r</i>-hued 色数不超过 <i>r</i> · <i>χ</i><sub>L</sub>(<i>G</i>)。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title"><span class="section-emoji" aria-hidden="true">🚀</span>项目经历</h2>
+        <ul class="project-list">
+          <li class="project-item reveal-item">
+            <div class="project-figure">
+              <div class="stat-card">
+                <div class="stat-card-title">严格购买成功率</div>
+                <div class="stat-bars">
+                  <div class="stat-row"><span class="stat-label">GRPO</span><span class="stat-track"><span class="stat-fill" style="--value:75%"></span></span><span class="stat-value">75.0%</span></div>
+                  <div class="stat-row"><span class="stat-label">SFT</span><span class="stat-track"><span class="stat-fill stat-fill-soft" style="--value:64.5%"></span></span><span class="stat-value">64.5%</span></div>
+                  <div class="stat-row"><span class="stat-label">Base</span><span class="stat-track"></span><span class="stat-value">0%</span></div>
+                </div>
+                <div class="stat-card-note">较 SFT 提升 <b>+10.5 pts</b>，错误购买率 12% → 1%</div>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-line"><span class="project-title">基于 Agentic RL 的长程购物智能体</span><span class="project-date">2026.08 – 至今</span></p>
+              <p class="project-keywords">关键词：Agentic RL、Qwen3.5-4B、教师蒸馏、SFT、在线 GRPO、动作级信用分配、工具调用</p>
+              <ul class="project-detail">
+                <li><b>简介：</b>构建长程购买 Agent（Qwen3.5-4B），在电商环境中多轮调用工具、多步完成多约束购买任务，实现“教师蒸馏 → SFT → 在线 GRPO”的后训练流程；利用蒸馏构造教师轨迹数据，并通过轨迹筛选与采样、动作级信用分配等改进，将严格购买成功率从 64.5% 提升至 75.0%。</li>
+                <li><b>数据：</b>先进行教师数据采集（GLM / DeepSeek），经轨迹清洗、reward-v3 过滤（判别失败类型）等处理，得到 1008 条教师轨迹，作为 SFT 模仿教师的数据集；再通过难度探测，从上述教师轨迹中筛出 311 个难度中等的高信号样本作为 GRPO 训练集，并构建 200 条测试集。</li>
+                <li><b>改进：</b>分层面迭代 GRPO 训练。
+                  <ul>
+                    <li><b>数据层面：</b>失败类型加权的任务采样（将训练集中在易学习任务上），配合有限次重采样跳过无梯度组。</li>
+                    <li><b>算法层面：</b>动作级信用分配——通过追溯失败动作惩罚、前置动作优势衰减，信号通过优势影响，避免修改 reward 污染组内对比，防止终局奖励平摊稀释信号；实验 GiGPO 状态锚点算法。</li>
+                    <li><b>诊断层面：</b>系统消融采样策略、过程奖励、部分购买惩罚与 DPO。</li>
+                  </ul>
+                </li>
+                <li><b>成果：</b>4B 模型 SFT 后严格成功率 64.5%（base 模型 0%）→ GRPO 后 75.0%（+10.5 pts）；错误购买 12% → 1%，重复循环降至 7.5%，终端效用 0.516 → 0.692（+34%），平均步数 9.34 → 8.72。</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project-item reveal-item">
+            <div class="project-figure">
+              <div class="stat-card">
+                <div class="stat-card-title">评测结果</div>
+                <div class="stat-grid">
+                  <div class="stat-big"><span class="stat-big-label">pass@5</span><span class="stat-big-value">1.00</span></div>
+                  <div class="stat-big"><span class="stat-big-label">pass<sup>5</sup></span><span class="stat-big-value">0.9167</span></div>
+                </div>
+                <div class="stat-card-note">虚假掌握率降低 <b>46.7%</b>，硬校验 188 / 188 通过</div>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-line"><span class="project-title">EvoHarness：教育辅导的 Agent Harness</span><span class="project-links-inline">[<a href="https://github.com/hexuanJ/evo-harness" target="_blank" rel="noopener">代码</a>]</span><span class="project-date">2026.09 – 至今</span></p>
+              <p class="project-keywords">关键词：Agent Harness、Agent Loop、BKT、Harness 自进化、pass@k / pass<sup>k</sup></p>
+              <ul class="project-detail">
+                <li><b>简介：</b>针对 AI 辅导中的“虚假掌握”问题，独立实现教育辅导 Agent Harness：学生意图通过规则分类，特定教学流程（讲题、出题）固化为显式 Graph，通用任务交给 Agent Loop。</li>
+                <li><b>教学机制：</b>设计五级提示；掌握度使用 BKT 建模；学生陈述标记置信度，并使用延迟复测确定真实掌握度。</li>
+                <li><b>自改进：</b>对 harness 架构进行自进化——候选模块由失败轨迹诊断与失败族聚类得到，按 Planning / Action / Memory 进行三层分类与离散组合；经过滤后，在训练分层重放上进行目标筛选，并通过剪枝验证，确定最小 harness 架构。</li>
+                <li><b>评测：</b>自建 12 个教育 case，188 条硬校验均通过；pass@5 = 1.0、pass<sup>5</sup> = 0.9167。教材讲解任务上，相较于直接给答案，虚假掌握率降低 46.7%；SQuAD-50 抽取任务上较直答基线 EM 提升三倍、F1 0.85；HotpotQA 指标 F1 0.60 → 0.79，输出格式合规率 73.3% → 100%。</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="awards" aria-labelledby="awards-title">
+        <h2 id="awards-title"><span class="section-emoji" aria-hidden="true">🏆</span>荣誉奖项</h2>
+        <ul class="awards-list">
+          <li class="reveal-item"><b>省级特等奖</b>，全国大学生数学建模竞赛，2024.11</li>
+          <li class="reveal-item"><b>国家级二等奖</b>，“华数杯”数学建模竞赛，2024.08</li>
+          <li class="reveal-item"><b>国家级三等奖</b>，全国大学生市场调查与分析大赛，2025.06</li>
+          <li class="reveal-item"><b>国家励志奖学金</b>，2023.11</li>
+        </ul>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title"><span class="section-emoji" aria-hidden="true">🛠</span>专业技能</h2>
+        <ul class="skills-list">
+          <li class="reveal-item"><b>语言：</b>Python、C++、MATLAB、LaTeX</li>
+          <li class="reveal-item"><b>框架与工具：</b>PyTorch、Scikit-learn、Pandas、NumPy、Git、PyCharm、VS Code、Trae</li>
+          <li class="reveal-item"><b>LLM Agent 与 Agentic RL：</b>GRPO、SFT、DPO、动作级信用分配、工具调用、Agent Harness / Agent Loop</li>
+          <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Flow Matching、UNet、AdaLN-Zero、Concat Attention</li>
+          <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK、RBF 插值、68 关键点</li>
+          <li class="reveal-item"><b>英语：</b>CET-6（452）、CET-4（501）</li>
+        </ul>
+      </section>
+
+      <footer id="footer">
+        <p>© 2026 贾宣合 | 最后更新：2026 年 11 月</p>
+        <!-- 访客计数：脚本加载成功后才显示，开关在 script.js 顶部 -->
+        <div class="page-stats" hidden>总访问量 <span id="vercount_value_site_pv">—</span> · 访客数 <span id="vercount_value_site_uv">—</span></div>
+      </footer>
+
+    </main>
+  </div>
+
+  <a id="back-to-top" href="#biography" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </a>
+</body>
 </html>
