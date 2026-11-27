@@ -279,24 +279,6 @@ section { scroll-margin-top: 76px; }
 
 .main-content-area a:hover { text-decoration: underline; }
 
-/* ---------- 动态 ---------- */
-
-.news-list {
-  margin: 0;
-  padding-left: 1.4em;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.news-list li { margin: 0.35em 0; padding-left: 0.15em; }
-
-.news-list time {
-  margin-right: 0.5em;
-  font-weight: 700;
-  color: var(--heading);
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- 教育 / 实习：logo + 文字 ---------- */
 
 .ref-list {
