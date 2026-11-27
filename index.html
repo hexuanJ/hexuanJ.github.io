@@ -285,44 +285,114 @@
             <div class="project-figure">
               <div class="tech-card">
                 <div class="tech-card-title">后训练流程</div>
-                <svg class="tech-pipeline" viewBox="0 0 600 190" role="img" aria-label="后训练流程：GLM、DeepSeek 等教师模型的轨迹经清洗和 reward-v3 过滤，蒸馏得到 1008 条教师轨迹，用于 Qwen3.5-4B 的 SFT 冷启动；再经难度探测筛出 311 条高信号样本，做带动作级信用分配的在线 GRPO。">
-                  <defs><marker id="arr-t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker></defs>
-                  <g font-size="17" fill="#6b7177" text-anchor="middle">
-                    <text x="100" y="26" dominant-baseline="central">GLM / DeepSeek</text>
-                    <text x="300" y="26" dominant-baseline="central">轨迹清洗 · reward-v3 过滤</text>
-                    <text x="500" y="26" dominant-baseline="central">难度探测：311 高信号</text>
-                  </g>
-                  <g stroke="#7b8494" stroke-width="1.6">
-                    <line x1="100" y1="44" x2="100" y2="72" marker-end="url(#arr-t1)"/>
-                    <line x1="300" y1="44" x2="300" y2="72" marker-end="url(#arr-t1)"/>
-                    <line x1="500" y1="44" x2="500" y2="72" marker-end="url(#arr-t1)"/>
-                    <line x1="178" y1="103" x2="212" y2="103" marker-end="url(#arr-t1)"/>
-                    <line x1="384" y1="103" x2="418" y2="103" marker-end="url(#arr-t1)"/>
-                  </g>
-                  <g font-size="21" text-anchor="middle">
-                    <rect x="22" y="78" width="156" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <use href="#i-db" x="38" y="93" width="20" height="20" class="pi" color="#4e79a7"/>
-                    <text x="112" y="103" dominant-baseline="central" fill="#30353b">教师蒸馏</text>
-                    <rect x="216" y="78" width="168" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <use href="#i-layers" x="232" y="93" width="20" height="20" class="pi" color="#4e79a7"/>
-                    <text x="308" y="103" dominant-baseline="central" fill="#30353b">SFT 冷启动</text>
-                    <rect x="422" y="78" width="156" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
-                    <use href="#i-loop" x="438" y="93" width="20" height="20" class="pi" color="#b3541e"/>
-                    <text x="512" y="103" dominant-baseline="central" fill="#30353b">在线 GRPO</text>
-                  </g>
-                  <g font-size="17" fill="#6b7177" text-anchor="middle">
-                    <text x="100" y="152" dominant-baseline="central">教师轨迹 1008 条</text>
-                    <text x="300" y="152" dominant-baseline="central">Qwen3.5-4B 冷启动</text>
-                    <text x="500" y="152" dominant-baseline="central">动作级信用分配</text>
-                  </g>
+                <svg class="tech-pipeline" viewBox="0 0 680 364" role="img" aria-label="后训练流程图。第一阶段教师蒸馏：GLM、DeepSeek 教师模型采集轨迹，经清洗和 reward-v3 过滤得到 1008 条教师轨迹，另构建 200 条测试集。第二阶段 SFT 冷启动：Qwen3.5-4B 模仿教师轨迹，学习多轮工具调用与多约束任务，严格成功率 64.5%，base 模型为 0。第三阶段在线 GRPO：从 311 条高信号样本出发，采用失败类型加权采样、动作级信用分配（GiGPO）、过程奖励与重采样，严格成功率提升到 75.0%，比 SFT 高 10.5 个百分点。">
+                  <defs><marker id="m-t1-5b6472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6472"/></marker><linearGradient id="t1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fd"/><stop offset="1" stop-color="#dbe6fa"/></linearGradient><linearGradient id="t1-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#eceff3"/></linearGradient><linearGradient id="t1-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf8f1"/><stop offset="1" stop-color="#d6f0e2"/></linearGradient><linearGradient id="t1-indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f0fe"/><stop offset="1" stop-color="#e3e1fb"/></linearGradient><linearGradient id="t1-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ea"/><stop offset="1" stop-color="#fde4cb"/></linearGradient></defs>
+<rect x="16" y="34" width="198" height="247" rx="11" fill="url(#t1-blue)" stroke="#a9bfea" stroke-width="1.5"/>
+<circle cx="40" cy="56" r="12" fill="#2f62c9"/>
+<text x="40" y="56.5" font-size="15" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="58" y="56.5" font-size="19" fill="#2f62c9" font-weight="700" text-anchor="start" dominant-baseline="central">教师蒸馏</text>
+<rect x="241" y="34" width="198" height="247" rx="11" fill="url(#t1-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<circle cx="265" cy="56" r="12" fill="#4f46c4"/>
+<text x="265" y="56.5" font-size="15" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="283" y="56.5" font-size="19" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">SFT 冷启动</text>
+<rect x="466" y="34" width="198" height="247" rx="11" fill="url(#t1-orange)" stroke="#f2c093" stroke-width="1.5"/>
+<circle cx="490" cy="56" r="12" fill="#d9691c"/>
+<text x="490" y="56.5" font-size="15" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="508" y="56.5" font-size="19" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">在线 GRPO</text>
+<g class="chip">
+<rect x="28" y="78" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="115.0" y="92.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">GLM / DeepSeek 教师</text>
+</g>
+<g class="chip">
+<rect x="28" y="111" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="115.0" y="125.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">采集 · 清洗 · 过滤</text>
+</g>
+<g class="chip">
+<rect x="28" y="144" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="115.0" y="158.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">reward-v3 过滤</text>
+</g>
+<g class="chip">
+<rect x="28" y="177" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="115.0" y="191.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">判别失败类型</text>
+</g>
+<g class="chip">
+<rect x="28" y="210" width="174" height="28" rx="7" fill="url(#t1-blue)" stroke="#a9bfea" stroke-width="1.2"/>
+<text x="115.0" y="224.5" font-size="16" fill="#2f62c9" font-weight="700" text-anchor="middle" dominant-baseline="central">教师轨迹 1008 条</text>
+</g>
+<g class="chip">
+<rect x="28" y="243" width="174" height="28" rx="7" fill="url(#t1-gray)" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="115.0" y="257.5" font-size="16" fill="#59606d" font-weight="700" text-anchor="middle" dominant-baseline="central">另构建 200 条测试集</text>
+</g>
+<g class="chip">
+<rect x="253" y="78" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="340.0" y="92.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">Qwen3.5-4B</text>
+</g>
+<g class="chip">
+<rect x="253" y="111" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="340.0" y="125.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">模仿教师轨迹</text>
+</g>
+<g class="chip">
+<rect x="253" y="144" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="340.0" y="158.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">电商环境多步任务</text>
+</g>
+<g class="chip">
+<rect x="253" y="177" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="340.0" y="191.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">多轮工具调用 · 多约束</text>
+</g>
+<g class="chip">
+<rect x="253" y="210" width="174" height="28" rx="7" fill="url(#t1-gray)" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="340.0" y="224.5" font-size="16" fill="#59606d" font-weight="700" text-anchor="middle" dominant-baseline="central">base 模型 0%</text>
+</g>
+<g class="chip">
+<rect x="253" y="243" width="174" height="28" rx="7" fill="url(#t1-indigo)" stroke="#b7b2ee" stroke-width="1.2"/>
+<text x="340.0" y="257.5" font-size="16" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">严格成功率 64.5%</text>
+</g>
+<g class="chip">
+<rect x="478" y="78" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="565.0" y="92.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">难度探测：311 高信号</text>
+</g>
+<g class="chip">
+<rect x="478" y="111" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="565.0" y="125.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">失败类型加权采样</text>
+</g>
+<g class="chip">
+<rect x="478" y="144" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="565.0" y="158.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">动作级信用分配</text>
+</g>
+<g class="chip">
+<rect x="478" y="177" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="565.0" y="191.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">GiGPO · 过程奖励</text>
+</g>
+<g class="chip">
+<rect x="478" y="210" width="174" height="28" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="565.0" y="224.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">重采样跳过无梯度组</text>
+</g>
+<g class="chip">
+<rect x="478" y="243" width="174" height="28" rx="7" fill="url(#t1-orange)" stroke="#f2c093" stroke-width="1.2"/>
+<text x="565.0" y="257.5" font-size="16" fill="#d9691c" font-weight="700" text-anchor="middle" dominant-baseline="central">严格成功率 75.0%</text>
+</g>
+<line x1="214" y1="157" x2="239" y2="157" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t1-5b6472)"/>
+<line x1="439" y1="157" x2="464" y2="157" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t1-5b6472)"/>
+<text x="16" y="304" font-size="16" fill="#667085" font-weight="600" text-anchor="start" dominant-baseline="central">严格购买成功率</text>
+<text x="16" y="324" font-size="16" fill="#2b3036" font-weight="600" text-anchor="start" dominant-baseline="central">SFT</text>
+<rect x="62" y="318" width="340" height="12" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="62" y="318" width="219" height="12" rx="3" fill="#4f46c4" stroke="none" stroke-width="0"/>
+<text x="410" y="324" font-size="16" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">64.5%</text>
+<text x="16" y="344" font-size="16" fill="#2b3036" font-weight="600" text-anchor="start" dominant-baseline="central">GRPO</text>
+<rect x="62" y="338" width="340" height="12" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="62" y="338" width="255" height="12" rx="3" fill="#d9691c" stroke="none" stroke-width="0"/>
+<text x="410" y="344" font-size="16" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">75.0%</text>
+<rect x="548" y="294" width="116" height="60" rx="10" fill="url(#t1-green)" stroke="#97d3b3" stroke-width="1.4"/>
+<text x="606" y="312" font-size="18" fill="#1f8a57" font-weight="700" text-anchor="middle" dominant-baseline="central">+10.5 pts</text>
+<text x="606" y="335" font-size="14" fill="#1f8a57" text-anchor="middle" dominant-baseline="central">vs SFT</text>
                 </svg>
                 <div class="tech-metrics">
-                  <div class="stat-bars">
-                    <div class="stat-row"><span class="stat-label">GRPO</span><span class="stat-track"><span class="stat-fill" style="--value:75%"></span></span><span class="stat-value">75.0%</span></div>
-                    <div class="stat-row"><span class="stat-label">SFT</span><span class="stat-track"><span class="stat-fill stat-fill-soft" style="--value:64.5%"></span></span><span class="stat-value">64.5%</span></div>
-                    <div class="stat-row"><span class="stat-label">Base</span><span class="stat-track"></span><span class="stat-value">0%</span></div>
+                  <div class="stat-delta">
+                    <div class="delta"><span class="delta-label">错误购买率</span><span class="delta-value">12% → 1% <em>↓</em></span></div>
+                    <div class="delta"><span class="delta-label">终端效用</span><span class="delta-value">0.516 → 0.692 <em>+34%</em></span></div>
+                    <div class="delta"><span class="delta-label">平均步数</span><span class="delta-value">9.34 → 8.72 <em>↓</em></span></div>
+                    <div class="delta"><span class="delta-label">重复循环</span><span class="delta-value">降至 7.5% <em>↓</em></span></div>
                   </div>
-                  <div class="stat-note">严格购买成功率：较 SFT 提升 <b>+10.5 pts</b>，错误购买率 12% → 1%</div>
                 </div>
               </div>
             </div>
@@ -348,53 +418,78 @@
             <div class="project-figure">
               <div class="tech-card">
                 <div class="tech-card-title">运行与自进化流程</div>
-                <svg class="tech-pipeline" viewBox="0 0 600 282" role="img" aria-label="运行流程：学生求助先按规则做意图分类，特定教学流程走显式 Graph（讲题、出题），通用任务交给 Agent Loop，再由教学机制（五级提示、BKT、延迟复测）判定真实掌握度；失败轨迹经诊断和聚类后，在 Planning、Action、Memory 三层生成候选模块，经分层重放筛选和剪枝验证，回流改进 harness 架构。">
-                  <defs><marker id="arr-t2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker><marker id="arr-t2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7e57c2"/></marker></defs>
-                  <g stroke="#7b8494" stroke-width="1.6" fill="none">
-                    <line x1="142" y1="35" x2="168" y2="35" marker-end="url(#arr-t2)"/>
-                    <path d="M232 58 V72 H117 V84" marker-end="url(#arr-t2)"/>
-                    <path d="M312 58 V72 H300 V84" marker-end="url(#arr-t2)"/>
-                    <line x1="117" y1="136" x2="117" y2="156" marker-end="url(#arr-t2)"/>
-                    <line x1="300" y1="136" x2="300" y2="156" marker-end="url(#arr-t2)"/>
-                    <line x1="197" y1="210" x2="197" y2="226" marker-end="url(#arr-t2)"/>
-                  </g>
-                  <g stroke="#7e57c2" stroke-width="1.6" fill="none">
-                    <line x1="372" y1="186" x2="396" y2="186" marker-end="url(#arr-t2b)"/>
-                    <line x1="400" y1="105" x2="378" y2="105" marker-end="url(#arr-t2b)"/>
-                  </g>
-                  <g font-size="20" text-anchor="middle">
-                    <rect x="22" y="12" width="120" height="46" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
-                    <use href="#i-user" x="36" y="25" width="20" height="20" class="pi" color="#b7791f"/>
-                    <text x="94" y="35" dominant-baseline="central" fill="#7a4f12">学生求助</text>
-                    <rect x="172" y="12" width="200" height="46" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <text x="272" y="35" dominant-baseline="central" fill="#30353b">意图分类 · 规则</text>
-                    <rect x="22" y="86" width="190" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <use href="#i-flow" x="38" y="101" width="20" height="20" class="pi" color="#4e79a7"/>
-                    <text x="134" y="105" dominant-baseline="central" fill="#30353b">显式 Graph</text>
-                    <rect x="228" y="86" width="144" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <use href="#i-loop" x="242" y="101" width="20" height="20" class="pi" color="#4e79a7"/>
-                    <text x="316" y="105" dominant-baseline="central" fill="#30353b">Agent Loop</text>
-                    <rect x="22" y="160" width="350" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
-                    <text x="197" y="179" dominant-baseline="central" fill="#30353b">教学机制</text>
-                    <rect x="122" y="230" width="150" height="44" rx="12" fill="#e9f7ef" stroke="#8fd0ac"/>
-                    <use href="#i-check" x="138" y="242" width="20" height="20" class="pi" color="#1f6b45"/>
-                    <text x="208" y="252" dominant-baseline="central" fill="#1f6b45">真实掌握度</text>
-                    <rect x="400" y="86" width="186" height="160" rx="12" fill="#f4eefb" stroke="#b39ddb" stroke-dasharray="5 4"/>
-                    <text x="493" y="107" dominant-baseline="central" fill="#5b3a9e" font-size="19" font-weight="700">自进化</text>
-                  </g>
-                  <g font-size="16" fill="#555b63" text-anchor="middle">
-                    <text x="134" y="125" dominant-baseline="central">讲题 / 出题</text>
-                    <text x="316" y="125" dominant-baseline="central">通用任务</text>
-                    <text x="197" y="199" dominant-baseline="central">五级提示 · BKT · 延迟复测</text>
-                  </g>
-                  <g font-size="17" fill="#5e5478" text-anchor="middle">
-                    <text x="493" y="131" dominant-baseline="central">失败轨迹诊断</text>
-                    <text x="493" y="152" dominant-baseline="central">失败族聚类</text>
-                    <text x="493" y="173" dominant-baseline="central">Planning · Action ·</text>
-                    <text x="493" y="194" dominant-baseline="central">Memory 三层组合</text>
-                    <text x="493" y="215" dominant-baseline="central">分层重放筛选</text>
-                    <text x="493" y="236" dominant-baseline="central">剪枝验证 → 最小架构</text>
-                  </g>
+                <svg class="tech-pipeline" viewBox="0 0 680 352" role="img" aria-label="系统架构图。左侧是 Harness 运行时：学生求助经规则做意图分类，特定教学流程走显式 Graph（讲题、出题），通用任务交给 Agent Loop，再由教学机制（五级提示、BKT 掌握度、延迟复测）判定真实掌握度。右侧是自进化回路：失败轨迹诊断、失败族聚类、在 Planning、Action、Memory 三层生成候选模块、分层重放筛选、剪枝验证，得到最小 harness 架构并回流到运行时。">
+                  <defs><marker id="m-t2-5b6472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6472"/></marker><marker id="m-t2-7250b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7250b5"/></marker><linearGradient id="t2-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#eceff3"/></linearGradient><linearGradient id="t2-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf8f1"/><stop offset="1" stop-color="#d6f0e2"/></linearGradient><linearGradient id="t2-indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f0fe"/><stop offset="1" stop-color="#e3e1fb"/></linearGradient><linearGradient id="t2-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ea"/><stop offset="1" stop-color="#fde4cb"/></linearGradient><linearGradient id="t2-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1fc"/><stop offset="1" stop-color="#eae1f8"/></linearGradient></defs>
+<rect x="14" y="28" width="448" height="276" rx="12" fill="none" stroke="#aab2bf" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="26" y="28" font-size="16" fill="#667085" font-weight="700" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">Harness 运行时</text>
+<rect x="480" y="28" width="186" height="312" rx="12" fill="none" stroke="#c3aee6" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="490" y="28" font-size="16" fill="#7250b5" font-weight="700" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">自进化（RSI）</text>
+<rect x="26" y="46" width="100" height="36" rx="18" fill="url(#t2-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<use href="#i-user" x="40" y="55" width="18" height="18" class="pi" color="#d9691c"/>
+<text x="89" y="64.5" font-size="17" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">学生求助</text>
+<line x1="126" y1="64" x2="148" y2="64" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<rect x="150" y="46" width="200" height="36" rx="9" fill="#fff" stroke="#c8ced8" stroke-width="1.4"/>
+<text x="250" y="64.5" font-size="17" fill="#2b3036" font-weight="600" text-anchor="middle" dominant-baseline="central">意图分类 · 规则路由</text>
+<path d="M196 82 V93 H131 V102" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<path d="M304 82 V93 H357 V102" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<rect x="26" y="104" width="210" height="44" rx="11" fill="url(#t2-gray)" stroke="#c8ced8" stroke-width="1.5"/>
+<use href="#i-flow" x="40" y="117" width="18" height="18" class="pi" color="#2f62c9"/>
+<text x="62" y="120" font-size="18" fill="#2b3036" font-weight="700" text-anchor="start" dominant-baseline="central">显式 Graph</text>
+<text x="62" y="138" font-size="14.5" fill="#667085" text-anchor="start" dominant-baseline="central">讲题 / 出题</text>
+<rect x="252" y="104" width="210" height="44" rx="11" fill="url(#t2-gray)" stroke="#c8ced8" stroke-width="1.5"/>
+<use href="#i-loop" x="266" y="117" width="18" height="18" class="pi" color="#2f62c9"/>
+<text x="288" y="120" font-size="18" fill="#2b3036" font-weight="700" text-anchor="start" dominant-baseline="central">Agent Loop</text>
+<text x="288" y="138" font-size="14.5" fill="#667085" text-anchor="start" dominant-baseline="central">通用任务</text>
+<line x1="131" y1="148" x2="131" y2="164" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<line x1="357" y1="148" x2="357" y2="164" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<rect x="26" y="166" width="436" height="60" rx="11" fill="url(#t2-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="40" y="181" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">教学机制</text>
+<g class="chip">
+<rect x="40" y="192" width="130" height="24" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="105.0" y="204.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">五级提示</text>
+</g>
+<g class="chip">
+<rect x="182" y="192" width="130" height="24" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="247.0" y="204.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">BKT 掌握度</text>
+</g>
+<g class="chip">
+<rect x="324" y="192" width="130" height="24" rx="7" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="389.0" y="204.5" font-size="16" fill="#2b3036" text-anchor="middle" dominant-baseline="central">延迟复测</text>
+</g>
+<line x1="244" y1="226" x2="244" y2="244" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t2-5b6472)"/>
+<rect x="164" y="246" width="160" height="38" rx="19" fill="url(#t2-green)" stroke="#97d3b3" stroke-width="1.4"/>
+<use href="#i-check" x="180" y="255" width="18" height="18" class="pi" color="#1f8a57"/>
+<text x="251" y="265.5" font-size="17" fill="#1f8a57" font-weight="700" text-anchor="middle" dominant-baseline="central">真实掌握度</text>
+<line x1="462" y1="196" x2="478" y2="196" stroke="#7250b5" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-t2-7250b5)"/>
+<line x1="480" y1="113" x2="464" y2="113" stroke="#7250b5" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-t2-7250b5)"/>
+<line x1="508" y1="66" x2="508" y2="292" stroke="#c3aee6" stroke-width="2"/>
+<rect x="492" y="50" width="162" height="32" rx="8" fill="#fff" stroke="#ddd3f1" stroke-width="1.2"/>
+<rect x="492" y="92" width="162" height="32" rx="8" fill="#fff" stroke="#ddd3f1" stroke-width="1.2"/>
+<rect x="492" y="234" width="162" height="32" rx="8" fill="#fff" stroke="#ddd3f1" stroke-width="1.2"/>
+<rect x="492" y="276" width="162" height="32" rx="8" fill="#fff" stroke="#ddd3f1" stroke-width="1.2"/>
+<circle cx="508" cy="66" r="10" fill="#7250b5"/>
+<text x="508" y="66.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<circle cx="508" cy="108" r="10" fill="#7250b5"/>
+<text x="508" y="108.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<circle cx="508" cy="150" r="10" fill="#7250b5"/>
+<text x="508" y="150.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
+<circle cx="508" cy="250" r="10" fill="#7250b5"/>
+<text x="508" y="250.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
+<circle cx="508" cy="292" r="10" fill="#7250b5"/>
+<text x="508" y="292.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="526" y="66.5" font-size="16" fill="#4a3f73" font-weight="600" text-anchor="start" dominant-baseline="central">失败轨迹诊断</text>
+<text x="526" y="108.5" font-size="16" fill="#4a3f73" font-weight="600" text-anchor="start" dominant-baseline="central">失败族聚类</text>
+<text x="526" y="250.5" font-size="16" fill="#4a3f73" font-weight="600" text-anchor="start" dominant-baseline="central">分层重放筛选</text>
+<text x="526" y="292.5" font-size="16" fill="#4a3f73" font-weight="600" text-anchor="start" dominant-baseline="central">剪枝验证</text>
+<rect x="492" y="134" width="162" height="90" rx="8" fill="url(#t2-purple)" stroke="#c3aee6" stroke-width="1.2"/>
+<text x="526" y="152" font-size="15" fill="#7250b5" font-weight="700" text-anchor="start" dominant-baseline="central">候选模块</text>
+<circle cx="530" cy="173" r="3.4" fill="#7250b5"/>
+<text x="541" y="173" font-size="15" fill="#4a3f73" text-anchor="start" dominant-baseline="central">Planning</text>
+<circle cx="530" cy="193" r="3.4" fill="#7250b5"/>
+<text x="541" y="193" font-size="15" fill="#4a3f73" text-anchor="start" dominant-baseline="central">Action</text>
+<circle cx="530" cy="213" r="3.4" fill="#7250b5"/>
+<text x="541" y="213" font-size="15" fill="#4a3f73" text-anchor="start" dominant-baseline="central">Memory</text>
+<text x="569" y="326" font-size="15" fill="#1f8a57" font-weight="700" text-anchor="middle" dominant-baseline="central">✓ 最小 harness 架构</text>
                 </svg>
                 <div class="tech-metrics">
                   <div class="stat-grid">
@@ -421,49 +516,71 @@
             <div class="project-figure">
               <div class="tech-card">
                 <div class="tech-card-title">文生图流程（Stable Diffusion）</div>
-                <svg class="tech-pipeline" viewBox="0 0 600 304" role="img" aria-label="Stable Diffusion 流程：文本提示经 CLIP 文本编码器以交叉注意力注入 U-Net；纯噪声经 U-Net 的 DDIM 去噪（50 步）后由 VAE 解码器生成图像；输入图像也可经 VAE 编码器进入 U-Net，完成图生图与图像修复；图像重建另引入 Flux Kontext（MM-DiT 与 Rectified Flow）。">
-                  <defs><marker id="arr-t3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7b8494"/></marker><marker id="arr-t3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c98a3a"/></marker></defs>
-                  <g stroke="#7b8494" stroke-width="1.6" fill="none">
-                    <line x1="134" y1="36" x2="166" y2="36" marker-end="url(#arr-t3)"/>
-                    <line x1="285" y1="58" x2="285" y2="96" marker-end="url(#arr-t3)"/>
-                    <line x1="134" y1="125" x2="166" y2="125" marker-end="url(#arr-t3)"/>
-                    <line x1="400" y1="125" x2="434" y2="125" marker-end="url(#arr-t3)"/>
-                    <line x1="508" y1="150" x2="508" y2="182" marker-end="url(#arr-t3)"/>
-                  </g>
-                  <g stroke="#c98a3a" stroke-width="1.6" fill="none" stroke-dasharray="5 4">
-                    <path d="M310 206 H355 V154" marker-end="url(#arr-t3b)"/>
-                    <line x1="74" y1="226" x2="74" y2="246" marker-end="url(#arr-t3b)"/>
-                  </g>
-                  <g font-size="20" text-anchor="middle">
-                    <rect x="14" y="14" width="120" height="44" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
-                    <use href="#i-text" x="28" y="26" width="20" height="20" class="pi" color="#b7791f"/>
-                    <text x="86" y="36" dominant-baseline="central" fill="#7a4f12">文本提示</text>
-                    <rect x="170" y="14" width="230" height="44" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <text x="285" y="36" dominant-baseline="central" fill="#30353b">CLIP 文本编码器</text>
-                    <rect x="14" y="100" width="120" height="50" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
-                    <use href="#i-noise" x="28" y="115" width="20" height="20" class="pi" color="#b7791f"/>
-                    <text x="88" y="125" dominant-baseline="central" fill="#7a4f12">纯噪声 <tspan font-style="italic">z</tspan><tspan font-size="13" dy="5">T</tspan></text>
-                    <rect x="170" y="100" width="230" height="50" rx="10" fill="#fff" stroke="#59606d" stroke-width="2"/>
-                    <text x="285" y="119" dominant-baseline="central" fill="#30353b">U-Net 去噪</text>
-                    <rect x="438" y="100" width="140" height="50" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <text x="508" y="125" dominant-baseline="central" fill="#30353b">VAE 解码器</text>
-                    <rect x="438" y="186" width="140" height="40" rx="12" fill="#e9f7ef" stroke="#8fd0ac"/>
-                    <use href="#i-image" x="452" y="196" width="20" height="20" class="pi" color="#1f6b45"/>
-                    <text x="521" y="206" dominant-baseline="central" fill="#1f6b45">生成图像</text>
-                    <rect x="14" y="186" width="120" height="40" rx="12" fill="#fff6e6" stroke="#f0c58a"/>
-                    <use href="#i-image" x="28" y="196" width="20" height="20" class="pi" color="#b7791f"/>
-                    <text x="86" y="206" dominant-baseline="central" fill="#7a4f12">输入图像</text>
-                    <rect x="170" y="186" width="140" height="40" rx="10" fill="#fff" stroke="#8a93a3"/>
-                    <text x="240" y="206" dominant-baseline="central" fill="#30353b">VAE 编码器</text>
-                    <rect x="14" y="250" width="564" height="40" rx="12" fill="#f4eefb" stroke="#b39ddb"/>
-                    <use href="#i-route" x="30" y="260" width="20" height="20" class="pi" color="#5b3a9e"/>
-                    <text x="306" y="270" dominant-baseline="central" fill="#5b3a9e" font-size="17">图像重建：Flux Kontext（MM-DiT · Rectified Flow）</text>
-                  </g>
-                  <g font-size="15" fill="#6b7177">
-                    <text x="297" y="77" dominant-baseline="central">交叉注意力</text>
-                    <text x="365" y="170" dominant-baseline="central">img2img · inpainting</text>
-                  </g>
-                  <text x="285" y="138" font-size="16" fill="#555b63" text-anchor="middle" dominant-baseline="central">DDIM 采样 · 50 步</text>
+                <svg class="tech-pipeline" viewBox="0 0 680 412" role="img" aria-label="Stable Diffusion 架构图。文本提示经 CLIP 文本编码器得到 K、V，以交叉注意力注入 U-Net；噪声经 U-Net 的 DDIM 采样去噪 50 步，由 VAE 解码器解码到像素空间生成图像，图中展示了从噪声到图像的去噪过程；输入图像也可经 VAE 编码器进入潜空间，完成图生图与图像修复；图像重建另使用 Flux Kontext（MM-DiT 与 Rectified Flow）。">
+                  <defs><marker id="m-t3-4f46c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4f46c4"/></marker><marker id="m-t3-5b6472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6472"/></marker><marker id="m-t3-7250b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7250b5"/></marker><marker id="m-t3-d9691c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#d9691c"/></marker><linearGradient id="t3-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf8f1"/><stop offset="1" stop-color="#d6f0e2"/></linearGradient><linearGradient id="t3-indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f0fe"/><stop offset="1" stop-color="#e3e1fb"/></linearGradient><linearGradient id="t3-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ea"/><stop offset="1" stop-color="#fde4cb"/></linearGradient><linearGradient id="t3-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1fc"/><stop offset="1" stop-color="#eae1f8"/></linearGradient></defs>
+<filter id="t3-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<linearGradient id="t3-scene" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5f0"/><stop offset="0.55" stop-color="#d9ecf8"/><stop offset="0.56" stop-color="#8fd08f"/><stop offset="1" stop-color="#4f9f5b"/></linearGradient>
+<rect x="16" y="26" width="100" height="38" rx="19" fill="url(#t3-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<use href="#i-text" x="30" y="36" width="18" height="18" class="pi" color="#d9691c"/>
+<text x="79" y="45.5" font-size="17" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">文本提示</text>
+<line x1="116" y1="45" x2="138" y2="45" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="140" y="26" width="190" height="38" rx="11" fill="url(#t3-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="235" y="45.5" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">CLIP 文本编码器</text>
+<line x1="330" y1="45" x2="352" y2="45" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="354" y="27" width="66" height="36" rx="6" fill="url(#t3-indigo)" stroke="#b7b2ee" stroke-width="1.2"/>
+<text x="387" y="45.5" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">K / V</text>
+<text x="432" y="45.5" font-size="14.5" fill="#667085" text-anchor="start" dominant-baseline="central">交叉注意力</text>
+<line x1="387" y1="65" x2="387" y2="114" stroke="#4f46c4" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-t3-4f46c4)"/>
+<rect x="16" y="118" width="100" height="44" rx="10" fill="url(#t3-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<rect x="28" y="129" width="22" height="22" rx="3" fill="#808080" filter="url(#t3-noise)"/>
+<text x="81" y="140.5" font-size="17" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">噪声 <tspan font-style="italic">z</tspan><tspan font-size="12" dy="5">T</tspan></text>
+<line x1="116" y1="140" x2="198" y2="140" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="200" y="112" width="270" height="56" rx="11" fill="url(#t3-orange)" stroke="#f2c093" stroke-width="1.5"/>
+<use href="#i-loop" x="216" y="122" width="20" height="20" class="pi" color="#d9691c"/>
+<text x="250" y="131" font-size="18" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">U-Net 去噪</text>
+<text x="250" y="152" font-size="15" fill="#7a4f12" text-anchor="start" dominant-baseline="central">DDIM 采样 · 50 步</text>
+<line x1="470" y1="140" x2="492" y2="140" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="494" y="112" width="170" height="56" rx="11" fill="url(#t3-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="579" y="131" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">VAE 解码器</text>
+<text x="579" y="152" font-size="14.5" fill="#667085" text-anchor="middle" dominant-baseline="central">潜空间 → 像素</text>
+<line x1="579" y1="168" x2="579" y2="204" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="494" y="206" width="170" height="40" rx="10" fill="url(#t3-green)" stroke="#97d3b3" stroke-width="1.4"/>
+<use href="#i-image" x="510" y="217" width="18" height="18" class="pi" color="#1f8a57"/>
+<text x="590" y="226.5" font-size="17" fill="#1f8a57" font-weight="700" text-anchor="middle" dominant-baseline="central">生成图像</text>
+<rect x="214" y="196" width="40" height="40" rx="4" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="214" y="196" width="40" height="40" rx="4" fill="url(#t3-scene)"/>
+<rect x="214" y="196" width="40" height="40" rx="4" fill="#9a9a9a" filter="url(#t3-noise)" opacity="1"/>
+<rect x="214" y="196" width="40" height="40" rx="4" fill="none" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="264" y="196" width="40" height="40" rx="4" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="264" y="196" width="40" height="40" rx="4" fill="url(#t3-scene)"/>
+<rect x="264" y="196" width="40" height="40" rx="4" fill="#9a9a9a" filter="url(#t3-noise)" opacity="0.78"/>
+<rect x="264" y="196" width="40" height="40" rx="4" fill="none" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="314" y="196" width="40" height="40" rx="4" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="314" y="196" width="40" height="40" rx="4" fill="url(#t3-scene)"/>
+<rect x="314" y="196" width="40" height="40" rx="4" fill="#9a9a9a" filter="url(#t3-noise)" opacity="0.5"/>
+<rect x="314" y="196" width="40" height="40" rx="4" fill="none" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="364" y="196" width="40" height="40" rx="4" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="364" y="196" width="40" height="40" rx="4" fill="url(#t3-scene)"/>
+<rect x="364" y="196" width="40" height="40" rx="4" fill="#9a9a9a" filter="url(#t3-noise)" opacity="0.25"/>
+<rect x="364" y="196" width="40" height="40" rx="4" fill="none" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="414" y="196" width="40" height="40" rx="4" fill="#fff" stroke="#c8ced8" stroke-width="1.2"/>
+<rect x="414" y="196" width="40" height="40" rx="4" fill="url(#t3-scene)"/>
+<rect x="414" y="196" width="40" height="40" rx="4" fill="#9a9a9a" filter="url(#t3-noise)" opacity="0.08"/>
+<rect x="414" y="196" width="40" height="40" rx="4" fill="none" stroke="#c8ced8" stroke-width="1.2"/>
+<text x="334" y="252" font-size="14.5" fill="#667085" text-anchor="middle" dominant-baseline="central">去噪过程  t = 50 → 0</text>
+<rect x="16" y="290" width="100" height="38" rx="19" fill="url(#t3-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<use href="#i-image" x="30" y="300" width="18" height="18" class="pi" color="#d9691c"/>
+<text x="79" y="309.5" font-size="17" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">输入图像</text>
+<line x1="116" y1="309" x2="138" y2="309" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t3-5b6472)"/>
+<rect x="140" y="290" width="190" height="38" rx="11" fill="url(#t3-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="235" y="309.5" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">VAE 编码器</text>
+<path d="M330 309 H482 V186 H462 V172" fill="none" stroke="#d9691c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-t3-d9691c)"/>
+<text x="492" y="262" font-size="14.5" fill="#667085" text-anchor="start" dominant-baseline="central">img2img · inpainting</text>
+<path d="M66 328 V378 H138" fill="none" stroke="#7250b5" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-t3-7250b5)"/>
+<rect x="140" y="356" width="524" height="44" rx="10" fill="url(#t3-purple)" stroke="#c3aee6" stroke-width="1.4"/>
+<use href="#i-route" x="156" y="369" width="20" height="20" class="pi" color="#7250b5"/>
+<text x="190" y="378" font-size="17" fill="#7250b5" font-weight="700" text-anchor="start" dominant-baseline="central">图像重建</text>
+<text x="266" y="378" font-size="17" fill="#4a3f73" text-anchor="start" dominant-baseline="central">Flux Kontext（MM-DiT · Rectified Flow）</text>
                 </svg>
                 <div class="tech-metrics">
                   <div class="stat-grid">
@@ -485,6 +602,179 @@
             </div>
           </li>
 
+
+          <li class="project-item reveal-item">
+            <div class="project-figure">
+              <div class="tech-card">
+                <div class="tech-card-title">两回合检索问答与训练流程</div>
+                <svg class="tech-pipeline" viewBox="0 0 680 510" role="img" aria-label="两回合检索问答与训练流程图。推理时：用户问题交给策略模型（Qwen2.5-3B 加 LoRA），模型发出 search，环境用原问题做 BM25 检索取前 20 篇，再用 MiniLM 重排并只注入前 5 篇证据，模型随后输出答案，以严格 EM 评测，环境观察不计入损失。训练时：分层 reward 给出 0 到 1 的得分，GRPO 用组内相对奖励计算优势并过滤零方差组，只更新 LoRA 参数。固定评测上 strict EM 从基础模型的 17.97%，到 SFT 加 live-STaR 的 24.22%，GRPO 后的 25.78%，检索改造后合计 33.98%。">
+                  <defs><marker id="m-t4-5b6472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6472"/></marker><linearGradient id="t4-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fd"/><stop offset="1" stop-color="#dbe6fa"/></linearGradient><linearGradient id="t4-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#eceff3"/></linearGradient><linearGradient id="t4-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf8f1"/><stop offset="1" stop-color="#d6f0e2"/></linearGradient><linearGradient id="t4-indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f0fe"/><stop offset="1" stop-color="#e3e1fb"/></linearGradient><linearGradient id="t4-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ea"/><stop offset="1" stop-color="#fde4cb"/></linearGradient><linearGradient id="t4-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1fc"/><stop offset="1" stop-color="#eae1f8"/></linearGradient></defs>
+<rect x="8" y="12" width="664" height="190" rx="12" fill="none" stroke="#aab2bf" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="20" y="12" font-size="15" fill="#667085" font-weight="700" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">两回合 Search-R1 问答</text>
+<rect x="16" y="28" width="104" height="40" rx="20" fill="url(#t4-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<use href="#i-user" x="30" y="38" width="20" height="20" class="pi" color="#d9691c"/>
+<text x="82" y="48.5" font-size="16" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">用户问题</text>
+<line x1="120" y1="48" x2="138" y2="48" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="142" y="24" width="196" height="48" rx="11" fill="url(#t4-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="240" y="39.5" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">策略模型</text>
+<text x="240" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">Qwen2.5-3B + LoRA</text>
+<line x1="338" y1="48" x2="372" y2="48" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<text x="355" y="33" font-size="13.5" fill="#667085" text-anchor="middle" dominant-baseline="central">⟨search⟩</text>
+<rect x="376" y="24" width="140" height="48" rx="11" fill="url(#t4-gray)" stroke="#c8ced8" stroke-width="1.5"/>
+<text x="446" y="39.5" font-size="17" fill="#59606d" font-weight="700" text-anchor="middle" dominant-baseline="central">BM25 检索</text>
+<text x="446" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">原问题 · top-20</text>
+<line x1="516" y1="48" x2="540" y2="48" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="544" y="24" width="120" height="48" rx="11" fill="url(#t4-blue)" stroke="#a9bfea" stroke-width="1.5"/>
+<text x="604" y="39.5" font-size="17" fill="#2f62c9" font-weight="700" text-anchor="middle" dominant-baseline="central">MiniLM</text>
+<text x="604" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">重排 top-5</text>
+<path d="M604 72 V100 H240 V78" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<text x="422" y="100" font-size="13.5" fill="#667085" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">⟨information⟩ 证据</text>
+<line x1="180" y1="72" x2="180" y2="146" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="120" y="150" width="200" height="40" rx="11" fill="url(#t4-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="220" y="170.5" font-size="16" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">⟨think⟩ + ⟨answer⟩</text>
+<line x1="320" y1="170" x2="342" y2="170" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="344" y="150" width="160" height="40" rx="10" fill="url(#t4-green)" stroke="#97d3b3" stroke-width="1.4"/>
+<use href="#i-check" x="358" y="160" width="20" height="20" class="pi" color="#1f8a57"/>
+<text x="438" y="170.5" font-size="16" fill="#1f8a57" font-weight="700" text-anchor="middle" dominant-baseline="central">严格 EM 评测</text>
+<text x="516" y="170.5" font-size="13.5" fill="#667085" text-anchor="start" dominant-baseline="central">observation 不计入 loss</text>
+<rect x="8" y="222" width="664" height="146" rx="12" fill="none" stroke="#c3aee6" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="20" y="222" font-size="15" fill="#7250b5" font-weight="700" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">训练流程</text>
+<rect x="20" y="244" width="204" height="110" rx="11" fill="url(#t4-orange)" stroke="#f2c093" stroke-width="1.5"/>
+<text x="34" y="263" font-size="17" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">分层 Reward</text>
+<text x="34" y="287.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">strict 正确 1.0</text>
+<text x="34" y="305.5" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">relaxed 正确 0.6</text>
+<text x="34" y="324.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">完整轨迹但答错 0.2</text>
+<text x="34" y="342.5" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">不完整 0.05 · 非法 0</text>
+<line x1="224" y1="299" x2="248" y2="299" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="252" y="244" width="196" height="110" rx="11" fill="url(#t4-purple)" stroke="#c3aee6" stroke-width="1.5"/>
+<text x="266" y="263" font-size="17" fill="#7250b5" font-weight="700" text-anchor="start" dominant-baseline="central">GRPO 组内优势</text>
+<text x="266" y="287.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">A = (r − mean) / std</text>
+<text x="266" y="305.5" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">每题 G = 8 条 rollout</text>
+<text x="266" y="324.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">零方差组无信号 → 过滤</text>
+<text x="266" y="342.5" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">KL 约束 + variance 监控</text>
+<line x1="448" y1="299" x2="472" y2="299" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t4-5b6472)"/>
+<rect x="476" y="244" width="184" height="110" rx="11" fill="url(#t4-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="490" y="263" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">更新策略</text>
+<text x="490" y="287.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">只更新 LoRA 参数</text>
+<text x="490" y="305.5" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">live-STaR 拒绝采样 SFT</text>
+<text x="490" y="324.0" font-size="14" fill="#4a5060" text-anchor="start" dominant-baseline="central">dev128 上选择 checkpoint</text>
+<text x="16" y="396" font-size="15" fill="#667085" font-weight="600" text-anchor="start" dominant-baseline="central">固定评测 strict EM（前三项为 dev128）</text>
+<text x="16" y="420" font-size="15" fill="#4a5060" text-anchor="start" dominant-baseline="central">Base</text>
+<rect x="186" y="414.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="186" y="414.5" width="67" height="11" rx="3" fill="#59606d" stroke="none" stroke-width="0"/>
+<text x="568" y="420" font-size="15" fill="#59606d" font-weight="700" text-anchor="start" dominant-baseline="central">17.97%</text>
+<text x="16" y="444" font-size="15" fill="#4a5060" text-anchor="start" dominant-baseline="central">SFT + live-STaR</text>
+<rect x="186" y="438.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="186" y="438.5" width="90" height="11" rx="3" fill="#4f46c4" stroke="none" stroke-width="0"/>
+<text x="568" y="444" font-size="15" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">24.22%</text>
+<text x="16" y="468" font-size="15" fill="#4a5060" text-anchor="start" dominant-baseline="central">+ GRPO step 1</text>
+<rect x="186" y="462.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="186" y="462.5" width="96" height="11" rx="3" fill="#d9691c" stroke="none" stroke-width="0"/>
+<text x="568" y="468" font-size="15" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">25.78%</text>
+<text x="16" y="492" font-size="15" fill="#2b3036" font-weight="700" text-anchor="start" dominant-baseline="central">检索改造后 · 256 题</text>
+<rect x="186" y="486.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="186" y="486.5" width="126" height="11" rx="3" fill="#1f8a57" stroke="none" stroke-width="0"/>
+<text x="568" y="492" font-size="15" fill="#1f8a57" font-weight="700" text-anchor="start" dominant-baseline="central">33.98%</text>
+                </svg>
+                <div class="tech-metrics">
+                  <div class="stat-grid">
+                    <div class="stat-big"><span class="stat-big-label">strict EM（256 题）</span><span class="stat-big-value">33.98%</span></div>
+                    <div class="stat-big"><span class="stat-big-label">检索改造带来的提升</span><span class="stat-big-value">+9.37 pts</span></div>
+                  </div>
+                  <div class="stat-note">独立 128 题配对 McNemar 检验 <b>p ≈ 0.00031</b> · 本地内部基线</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-line"><span class="project-title">Search-R1 复现与改进：检索增强问答的强化学习</span><span class="project-links-inline">[<a href="https://github.com/PeterGriffinJin/Search-R1" target="_blank" rel="noopener">上游项目</a>]</span><span class="project-date">2026.09</span></p>
+              <p class="project-keywords">关键词：Search-R1、GRPO、LoRA、BM25、MiniLM 重排、分层 Reward、live-STaR、严格 EM</p>
+              <ul class="project-detail">
+                <li><b>简介：</b>基于开源 Search-R1，以 Qwen2.5-3B 和本地 wiki-18 语料搭建“思考—检索—回答”的两回合问答系统，跑通 SFT、LoRA-GRPO 训练与固定评测的完整闭环。</li>
+                <li><b>基础：</b>Search-R1 把问答拆成行动—观察—回答：模型输出 <i>&lt;search&gt;</i> 查询，环境检索并注入 <i>&lt;information&gt;</i> 证据，模型再输出 <i>&lt;answer&gt;</i>；GRPO 对同一题采样 G 条轨迹，用组内相对奖励作为优势，组内 reward 全相同时没有学习信号。</li>
+                <li><b>工程：</b>解决 RTX 5090 上旧 vLLM adapter、FlashAttention 与 FSDP 分片的兼容问题，改用 HF rollout + SDPA + 逐层 FSDP；修复 BM25 服务与 GRPO batch / uid / 重复 rollout 的错误；用回归测试保证环境 observation 不进入 loss。</li>
+                <li><b>奖励与训练：</b>设计分层 reward（非法 0、不完整轨迹 0.05、完整但答错 0.2、relaxed 正确 0.6、strict 正确 1.0），只保留组内 reward 有方差的题；curated SFT 与全轨迹拒绝采样（live-STaR）之后做 LoRA-GRPO（G = 8，带 KL 约束）。基础模型合法动作率由约 50% 提升到 85%，SFT 后达到 100%。</li>
+                <li><b>检索改造：</b>用原问题检索，避免模型改写 query 时丢失实体、年份和关系限制；BM25 取 top-20，再用 MiniLM cross-encoder 重排，只注入 top-5 证据。</li>
+                <li><b>成果：</b>同一个冻结的 checkpoint 上，固定 256 题评测 strict EM 由 24.61% 提升到 33.98%（+9.37 个百分点，配对 McNemar 检验 p ≈ 0.00031）；coverage@5 由 55.47% 提升到 61.72%，MRR@20 由 0.465 提升到 0.535。基础模型在 dev128 上 strict EM 为 17.97%。</li>
+                <li><b>边界：</b>以上是本地内部基线（自定义语料、检索器、评测切分与答案归一化），不与 Search-R1 论文的官方 benchmark 直接比较。</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project-item reveal-item">
+            <div class="project-figure">
+              <div class="tech-card">
+                <div class="tech-card-title">可验证奖励后训练（GRPO 循环）</div>
+                <svg class="tech-pipeline" viewBox="0 0 680 336" role="img" aria-label="GRPO 更新循环图。题目交给当前策略（Qwen2.5-1.5B 加 LoRA），采样多条回答，由验证器对答案标签做数值比较，给出正确、格式和长度三项奖励，再用组内相对奖励计算优势，以策略损失加 KL 惩罚只更新 LoRA 参数；组内奖励全相同时优势为零，没有学习信号。GSM8K 测试集 1,319 题上 strict accuracy 从基础模型的 26.76%，到 LoRA SFT 的 47.61%，GRPO 原型后的 57.54%，格式合规率从 38.51% 到 99.70%。">
+                  <defs><marker id="m-t5-5b6472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6472"/></marker><linearGradient id="t5-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fd"/><stop offset="1" stop-color="#dbe6fa"/></linearGradient><linearGradient id="t5-gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#eceff3"/></linearGradient><linearGradient id="t5-indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f0fe"/><stop offset="1" stop-color="#e3e1fb"/></linearGradient><linearGradient id="t5-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ea"/><stop offset="1" stop-color="#fde4cb"/></linearGradient><linearGradient id="t5-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1fc"/><stop offset="1" stop-color="#eae1f8"/></linearGradient></defs>
+<rect x="8" y="12" width="664" height="174" rx="12" fill="none" stroke="#aab2bf" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="20" y="12" font-size="15" fill="#667085" font-weight="700" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">GRPO 更新循环</text>
+<rect x="20" y="30" width="84" height="40" rx="20" fill="url(#t5-orange)" stroke="#f2c093" stroke-width="1.4"/>
+<text x="62" y="50.5" font-size="16" fill="#7a4f12" font-weight="600" text-anchor="middle" dominant-baseline="central">题目 x</text>
+<line x1="104" y1="50" x2="124" y2="50" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="128" y="26" width="176" height="48" rx="11" fill="url(#t5-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="216" y="39.5" font-size="17" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">当前策略 π</text>
+<text x="216" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">Qwen2.5-1.5B + LoRA</text>
+<line x1="304" y1="50" x2="326" y2="50" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="330" y="26" width="150" height="48" rx="11" fill="url(#t5-gray)" stroke="#c8ced8" stroke-width="1.5"/>
+<text x="405" y="39.5" font-size="17" fill="#59606d" font-weight="700" text-anchor="middle" dominant-baseline="central">采样 G 条回答</text>
+<text x="405" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">y₁ … y_G</text>
+<line x1="480" y1="50" x2="502" y2="50" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="506" y="26" width="154" height="48" rx="11" fill="url(#t5-blue)" stroke="#a9bfea" stroke-width="1.5"/>
+<text x="583" y="39.5" font-size="17" fill="#2f62c9" font-weight="700" text-anchor="middle" dominant-baseline="central">Verifier</text>
+<text x="583" y="60.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">⟨answer⟩ 数值比较</text>
+<line x1="583" y1="74" x2="583" y2="108" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="430" y="112" width="230" height="48" rx="11" fill="url(#t5-orange)" stroke="#f2c093" stroke-width="1.5"/>
+<text x="545" y="125.5" font-size="17" fill="#d9691c" font-weight="700" text-anchor="middle" dominant-baseline="central">reward rᵢ</text>
+<text x="545" y="146.5" font-size="14" fill="#4a5060" text-anchor="middle" dominant-baseline="central">正确 +1.0 · 格式 +0.1 · 长度惩罚</text>
+<line x1="428" y1="136" x2="406" y2="136" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="206" y="112" width="198" height="48" rx="11" fill="url(#t5-purple)" stroke="#c3aee6" stroke-width="1.5"/>
+<text x="305" y="125.5" font-size="17" fill="#7250b5" font-weight="700" text-anchor="middle" dominant-baseline="central">组内优势</text>
+<text x="305" y="146.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">A = (r − mean) / std</text>
+<line x1="204" y1="136" x2="182" y2="136" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<rect x="20" y="112" width="160" height="48" rx="11" fill="url(#t5-indigo)" stroke="#b7b2ee" stroke-width="1.5"/>
+<text x="100" y="125.5" font-size="16" fill="#4f46c4" font-weight="700" text-anchor="middle" dominant-baseline="central">policy loss + KL</text>
+<text x="100" y="146.5" font-size="14.5" fill="#4a5060" text-anchor="middle" dominant-baseline="central">只更新 LoRA</text>
+<path d="M100 112 V92 H216 V78" fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#m-t5-5b6472)"/>
+<text x="330" y="171" font-size="14" fill="#667085" text-anchor="middle" dominant-baseline="central">零方差组（全对或全错）：优势为 0，不提供学习信号</text>
+<text x="16" y="218" font-size="15" fill="#667085" font-weight="600" text-anchor="start" dominant-baseline="central">GSM8K 测试集（1,319 题）strict accuracy</text>
+<text x="16" y="244" font-size="15" fill="#4a5060" text-anchor="start" dominant-baseline="central">Base</text>
+<rect x="166" y="238.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="166" y="238.5" width="100" height="11" rx="3" fill="#59606d" stroke="none" stroke-width="0"/>
+<text x="548" y="244" font-size="15" fill="#59606d" font-weight="700" text-anchor="start" dominant-baseline="central">26.76%</text>
+<text x="16" y="269" font-size="15" fill="#4a5060" text-anchor="start" dominant-baseline="central">LoRA SFT</text>
+<rect x="166" y="263.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="166" y="263.5" width="177" height="11" rx="3" fill="#4f46c4" stroke="none" stroke-width="0"/>
+<text x="548" y="269" font-size="15" fill="#4f46c4" font-weight="700" text-anchor="start" dominant-baseline="central">47.61%</text>
+<text x="16" y="294" font-size="15" fill="#2b3036" font-weight="700" text-anchor="start" dominant-baseline="central">SFT + GRPO 原型</text>
+<rect x="166" y="288.5" width="372" height="11" rx="3" fill="#e9edf3" stroke="none" stroke-width="0"/>
+<rect x="166" y="288.5" width="214" height="11" rx="3" fill="#d9691c" stroke="none" stroke-width="0"/>
+<text x="548" y="294" font-size="15" fill="#d9691c" font-weight="700" text-anchor="start" dominant-baseline="central">57.54%</text>
+<text x="16" y="320" font-size="15" fill="#1f8a57" font-weight="700" text-anchor="start" dominant-baseline="central">格式合规率 38.51% → 99.70%   ·   相对 Base +30.78 pts</text>
+                </svg>
+                <div class="tech-metrics">
+                  <div class="stat-grid">
+                    <div class="stat-big"><span class="stat-big-label">GSM8K 测试集正确率</span><span class="stat-big-value">57.54%</span></div>
+                    <div class="stat-big"><span class="stat-big-label">相对 Base 提升</span><span class="stat-big-value">+30.78 pts</span></div>
+                  </div>
+                  <div class="stat-note">格式合规率 38.51% → <b>99.70%</b> · 有学习信号的 rollout 组 59.33%</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-line"><span class="project-title">Verifiable Reasoning RL：数学推理的可验证奖励后训练</span><span class="project-links-inline">[<a href="https://github.com/hexuanJ/verifiable-reasoning-rl" target="_blank" rel="noopener">代码</a>]</span><span class="project-date">2026.09</span></p>
+              <p class="project-keywords">关键词：GRPO、LoRA SFT、可验证奖励、Verifier、GSM8K、Rollout 分析、Reward Hacking</p>
+              <ul class="project-detail">
+                <li><b>简介：</b>以 Qwen2.5-1.5B-Instruct 为底座，在 GSM8K 上完成“Verifier 设计 → Prompt 基线 → LoRA SFT → GRPO 风格强化学习”的可验证奖励后训练流程。</li>
+                <li><b>基础：</b>模型必须输出 <i>&lt;answer&gt;…&lt;/answer&gt;</i>，验证器通过解析、数值规范化与精确比较给出 0/1 信号；GRPO 对同一题采样多条回答，用组内相对奖励 (r − mean) / std 作为优势，不需要单独的 value model。</li>
+                <li><b>Verifier 与评测：</b>实现不依赖 eval 的安全数值验证器（支持分数、百分数、科学计数法、千位逗号等）；评测以题目总数为分母，缺失预测按错误计。对比三种 prompt 后固定 v3（50 题上严格正确率 16% / 6% / 38%）。</li>
+                <li><b>LoRA SFT：</b>6,707 条训练数据、1 epoch（420 步）；验证集 strict accuracy 由 28.85% 提升到 58.09%，格式合规率由 34.99% 提升到 100%，平均生成长度由 372 tokens 缩短到 183 tokens。</li>
+                <li><b>Rollout 与 GRPO：</b>对每道训练题采样 4 条回答（共 26,828 条），统计组内 reward 方差，59.33% 的组有学习信号；过滤零方差组后做 GRPO 风格的 LoRA 更新。</li>
+                <li><b>奖励审计：</b>答案奖励 +1.0、格式奖励 +0.1、长度惩罚至多 0.2；对全部 rollout 做 reward hacking 检测，标记 15.62% 的可疑输出（计算标记矛盾、重复灌水、异常超长等）。</li>
+                <li><b>成果：</b>GSM8K 测试集（1,319 题）strict accuracy 由 26.76% 提升到 57.54%（+30.78 个百分点），格式合规率由 38.51% 提升到 99.70%。</li>
+                <li><b>边界：</b>GRPO 部分目前是离线简化原型（固定 rollout、completion 级 log-prob、KL 代理），不是完整的 token-level on-policy GRPO。</li>
+              </ul>
+            </div>
+          </li>
         </ul>
       </section>
 
@@ -494,7 +784,11 @@
           <li class="reveal-item"><b>省级特等奖</b>，全国大学生数学建模竞赛，2024.11</li>
           <li class="reveal-item"><b>国家级二等奖</b>，“华数杯”数学建模竞赛，2024.08</li>
           <li class="reveal-item"><b>国家级三等奖</b>，全国大学生市场调查与分析大赛，2025.06</li>
+          <li class="reveal-item"><b>省级一等奖</b>，全国大学生数学建模竞赛，2023.11</li>
+          <li class="reveal-item"><b>省级二等奖</b>，全国大学生统计建模大赛，2025.08</li>
           <li class="reveal-item"><b>国家励志奖学金</b>，2023.11</li>
+          <li class="reveal-item"><b>自治区农信社联合社学业奖学金</b>，2024.10</li>
+          <li class="reveal-item"><b>新疆大学演讲与辩论协会负责人</b>，2023 – 2024</li>
         </ul>
       </section>
 
@@ -503,9 +797,9 @@
         <ul class="skills-list">
           <li class="reveal-item"><b>语言：</b>Python、C++、MATLAB、LaTeX</li>
           <li class="reveal-item"><b>框架与工具：</b>PyTorch、Scikit-learn、Pandas、NumPy、Git、PyCharm、VS Code、Trae</li>
-          <li class="reveal-item"><b>LLM Agent 与 Agentic RL：</b>GRPO、SFT、DPO、动作级信用分配、工具调用、Agent Harness / Agent Loop</li>
-          <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Stable Diffusion、Flow Matching、U-Net、CLIP、DDIM、AdaLN-Zero、Concat Attention</li>
-          <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK、RBF 插值、68 关键点</li>
+          <li class="reveal-item"><b>Agent RSI 与 Agentic RL：</b>Agent Harness / Agent Loop、显式 Graph 工作流、教师蒸馏、SFT、在线 GRPO、动作级信用分配（GiGPO）、DPO、工具调用、Harness 自进化（RSI）、失败轨迹诊断与聚类、分层重放与剪枝、pass@k / pass<sup>k</sup> 评测</li>
+          <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Stable Diffusion、Flow Matching</li>
+          <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK</li>
           <li class="reveal-item"><b>英语：</b>CET-6（452）、CET-4（501）</li>
         </ul>
       </section>
