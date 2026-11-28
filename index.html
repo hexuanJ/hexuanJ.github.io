@@ -652,7 +652,6 @@
                 <li><b>创新一 · 分层 Reward 与有效题池：</b>纯 EM 奖励在组内候选全错时梯度为 0；改为分层 reward（非法 0、不完整轨迹 0.05、完整但答错 0.2、relaxed 正确 0.6、strict 正确 1.0），并只保留组内 reward 有方差的题进入 GRPO，让 G = 8 的 rollout 产生有效学习信号。</li>
                 <li><b>创新二 · 原题检索 + 轻量重排：</b>模型自行改写 query 会丢失实体、年份和关系限制；改为原问题 → BM25 top-20 → MiniLM cross-encoder 重排，只注入 top-5 证据。</li>
                 <li><b>成果：</b>同一个冻结的 checkpoint 上，固定 256 题评测 strict EM 由 24.61% 提升到 33.98%（+9.37 个百分点），coverage@5 由 55.47% 提升到 61.72%；基础模型 dev128 strict EM 为 17.97%。</li>
-                <li><b>边界：</b>以上为本地内部基线，不与 Search-R1 论文的官方 benchmark 直接比较。</li>
               </ul>
             </div>
           </li>
@@ -724,7 +723,6 @@
                 <li><b>创新一 · 零方差组过滤：</b>对每道题采样 4 条回答（共 26,828 条），先做组内 reward 方差分析，59.33% 的组有学习信号，只在这些组上做 GRPO 风格的 LoRA 更新。</li>
                 <li><b>创新二 · 奖励审计与 reward hacking 检测：</b>答案奖励 +1.0、格式奖励 +0.1、长度惩罚至多 0.2；对全部 rollout 做投机检测，标记 15.62% 的可疑输出（计算标记矛盾、重复灌水、异常超长）。</li>
                 <li><b>成果：</b>GSM8K 测试集（1,319 题）strict accuracy 由 26.76% 提升到 57.54%（+30.78 个百分点），格式合规率由 38.51% 提升到 99.70%。</li>
-                <li><b>边界：</b>GRPO 部分为离线简化原型（固定 rollout、completion 级 log-prob、KL 代理）。</li>
               </ul>
             </div>
           </li>
@@ -751,7 +749,7 @@
         <ul class="skills-list">
           <li class="reveal-item"><b>语言：</b>Python、C++、MATLAB、LaTeX</li>
           <li class="reveal-item"><b>框架与工具：</b>PyTorch、Scikit-learn、Pandas、NumPy、Git、PyCharm、VS Code、Trae</li>
-          <li class="reveal-item"><b>Agent RSI 与 Agentic RL：</b>Agent Harness / Agent Loop、LangGraph、教师蒸馏、SFT、GRPO、GiGPO、DPO</li>
+          <li class="reveal-item"><b>Agent RSI 与 Agentic RL：</b>Agent Harness / Agent Loop、LangGraph、教师蒸馏、SFT、GRPO、GiGPO、DPO、OPD</li>
           <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Stable Diffusion、Flow Matching</li>
           <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK</li>
           <li class="reveal-item"><b>英语：</b>CET-6（452）、CET-4（501）</li>
