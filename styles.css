@@ -23,7 +23,7 @@
   --content-w: 820px;
   --side-w: 210px;
   --col-gap: 52px;
-  --figure-w: 300px;
+  --figure-w: 340px;
   --nav-h: 52px;
   --page-pad: 24px;
 
@@ -537,6 +537,7 @@ section { scroll-margin-top: 76px; }
 }
 
 .stat-big {
+  min-height: 62px;
   padding: 8px 12px;
   border: 1px solid #e6ebf1;
   border-radius: 8px;
@@ -575,43 +576,6 @@ section { scroll-margin-top: 76px; }
 
 .stat-note b { color: var(--ink); }
 
-/* 前后对比的小指标格 */
-.stat-delta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.delta {
-  padding: 7px 10px;
-  border: 1px solid #e6ebf1;
-  border-radius: 8px;
-  background: #fff;
-}
-
-.delta-label {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.delta-value {
-  display: block;
-  margin-top: 2px;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.delta-value em {
-  margin-left: 3px;
-  font-style: normal;
-  font-size: 11.5px;
-  color: var(--link);
-}
 
 /* ---------- 技能 ---------- */
 
@@ -828,4 +792,68 @@ html.js .reveal-item.visible {
   }
 
   .project-figure { position: static; }
+}
+
+/* ---------- 图片点击放大 ---------- */
+
+.tech-pipeline,
+.pub-figure > img {
+  cursor: zoom-in;
+}
+
+.tech-pipeline:focus-visible,
+.pub-figure > img:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.figure-viewer {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+}
+
+.figure-viewer::backdrop {
+  background: rgba(20, 24, 30, 0.72);
+}
+
+.figure-viewer-body {
+  padding: 20px;
+}
+
+.figure-viewer-body .tech-pipeline,
+.figure-viewer-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+.figure-viewer-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(20, 24, 30, 0.55);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.figure-viewer-close:hover { background: rgba(20, 24, 30, 0.8); }
+
+@media (max-width: 900px) {
+  .figure-viewer { width: calc(100vw - 24px); max-height: calc(100vh - 24px); }
+  .figure-viewer-body { padding: 10px; }
 }

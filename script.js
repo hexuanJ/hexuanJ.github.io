@@ -130,7 +130,51 @@
     }
   }
 
+  /* 点击图片放大：卡片里的图统一是小尺寸，想看细节时点开全屏查看 */
+  function initFigureViewer() {
+    var dialog = document.getElementById('figure-viewer');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var body = dialog.querySelector('.figure-viewer-body');
+
+    function close() {
+      if (dialog.open) dialog.close();
+    }
+
+    document.querySelectorAll('.tech-pipeline, .pub-figure > img').forEach(function (figure) {
+      var label = figure.getAttribute('aria-label') || figure.getAttribute('alt') || '图片';
+      figure.setAttribute('tabindex', '0');
+      figure.setAttribute('role', 'button');
+      figure.setAttribute('aria-label', label + '（点击放大）');
+
+      function open() {
+        var clone = figure.cloneNode(true);
+        clone.removeAttribute('tabindex');
+        clone.removeAttribute('role');
+        clone.setAttribute('aria-label', label);
+        body.innerHTML = '';
+        body.appendChild(clone);
+        dialog.showModal();
+      }
+
+      figure.addEventListener('click', open);
+      figure.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+
+    dialog.querySelector('.figure-viewer-close').addEventListener('click', close);
+    dialog.addEventListener('click', function (event) {
+      var rect = dialog.getBoundingClientRect();
+      var inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) close();
+    });
+  }
+
   function init() {
+    initFigureViewer();
     initReveal();
     initScrollEffects();
     initVisitorCounter();
