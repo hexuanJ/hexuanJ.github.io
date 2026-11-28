@@ -7,7 +7,7 @@
   <!-- ==================== 站点信息 ====================
        发布到其他地址时，把 https://hexuanj.github.io/ 全局替换成你的最终网址 -->
   <title>贾宣合 | 个人主页</title>
-  <meta name="description" content="贾宣合，西安交通大学数学与统计学院硕士研究生，研究方向为 AIGC、大语言模型（LLM）与 Agent；本科毕业于新疆大学数学与应用数学专业，以第一作者在 Applied Mathematics and Computation 发表论文。">
+  <meta name="description" content="贾宣合，西安交通大学数学与统计学院硕士研究生，研究兴趣聚焦于 Agentic RL、LLM 后训练与 Agent RSI（harness 架构的自进化），也关注生成模型在人脸复原与数字人上的应用。">
   <meta name="author" content="贾宣合">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hexuanj.github.io/">
@@ -151,9 +151,9 @@
 
       <section id="biography" aria-labelledby="biography-title">
         <h2 id="biography-title"><span class="section-emoji" aria-hidden="true">👋</span>关于我</h2>
-        <p class="reveal-item">欢迎来到我的个人主页！我是 <b>贾宣合</b>，目前就读于<a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>数学与统计学院（2026.09 – 2029.06），研究方向为 <b>AIGC</b>、<b>大语言模型（LLM）</b> 与 <b>Agent</b>。本科毕业于<a href="https://www.xju.edu.cn/" target="_blank" rel="noopener">新疆大学</a>数学与系统科学学院数学与应用数学专业（国家理科基地班），专业排名 4/120，GPA 4.14/5。</p>
-        <p class="reveal-item">我的工作主要围绕两个方向展开。在 <b>LLM Agent 与 Agentic RL</b> 方向，我构建了长程购物智能体，打通“教师蒸馏 → SFT → 在线 GRPO”的后训练流程，并独立实现了可自我进化的教育辅导 Agent Harness（EvoHarness）；在 <b>视觉生成模型</b> 方向，我以第一作者身份提出参考图引导的单步人脸复原模型（ICCV 在投），并在实习中构建了基于流匹配的说话脸系统与 FLAME 数字人面部编辑流程。本科期间，我以第一作者身份在 <i>Applied Mathematics and Computation</i> 发表了图论方向（图的 <i>r</i>-hued 染色）的研究论文。</p>
-        <p class="reveal-item">如有实习、科研合作或交流的想法，欢迎随时通过邮箱联系我。</p>
+        <p class="reveal-item">👋 欢迎来到我的个人主页！我是 <b>贾宣合</b>，目前是<a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>数学与统计学院的硕士研究生，本科毕业于<a href="https://www.xju.edu.cn/" target="_blank" rel="noopener">新疆大学</a>数学与应用数学专业。</p>
+        <p class="reveal-item">🔬 我的研究兴趣主要聚焦于 <b>Agentic RL</b>、<b>LLM 后训练</b> 与 <b>Agent RSI</b>（harness 架构的自进化）。我尤其感兴趣的是 long-horizon 任务上的可验证奖励强化学习——包括动作级信用分配、奖励函数设计与防 reward hacking——以及 Agent 的通用技术：<b>Agent Loop 与规划编排、工具调用、上下文与 memory 管理、评测体系设计</b>。此外，我也关注 <b>生成模型</b>（Diffusion / Flow Matching）在人脸复原与数字人上的应用。</p>
+        <p class="reveal-item">🤖 此前我以第一作者完成了参考图引导的单步人脸复原工作（ICCV 在投），本科期间以第一作者在 <i>Applied Mathematics and Computation</i> 发表了图论方向的论文，并曾在北京与爱为舞科技担任数字人算法实习生。如有实习或科研合作的机会，欢迎随时通过邮箱与我联系！</p>
       </section>
 
       <section id="education" aria-labelledby="education-title">
@@ -651,7 +651,6 @@
                 <li><b>简介：</b>基于开源 Search-R1，以 Qwen2.5-3B 和本地 wiki-18 语料搭建“思考—检索—回答”的两回合问答系统，完成 SFT、LoRA-GRPO 训练与固定评测的闭环。</li>
                 <li><b>创新一 · 分层 Reward 与有效题池：</b>纯 EM 奖励在组内候选全错时梯度为 0；改为分层 reward（非法 0、不完整轨迹 0.05、完整但答错 0.2、relaxed 正确 0.6、strict 正确 1.0），并只保留组内 reward 有方差的题进入 GRPO，让 G = 8 的 rollout 产生有效学习信号。</li>
                 <li><b>创新二 · 原题检索 + 轻量重排：</b>模型自行改写 query 会丢失实体、年份和关系限制；改为原问题 → BM25 top-20 → MiniLM cross-encoder 重排，只注入 top-5 证据。</li>
-                <li><b>工程：</b>解决 RTX 5090 上 vLLM / FlashAttention / FSDP 的兼容问题，修复 GRPO batch 与 rollout 错误，并用回归测试保证环境 observation 不进入 loss。</li>
                 <li><b>成果：</b>同一个冻结的 checkpoint 上，固定 256 题评测 strict EM 由 24.61% 提升到 33.98%（+9.37 个百分点），coverage@5 由 55.47% 提升到 61.72%；基础模型 dev128 strict EM 为 17.97%。</li>
                 <li><b>边界：</b>以上为本地内部基线，不与 Search-R1 论文的官方 benchmark 直接比较。</li>
               </ul>
@@ -722,9 +721,8 @@
               <p class="project-keywords">关键词：GRPO、LoRA SFT、可验证奖励、Verifier、GSM8K、Rollout 分析、Reward Hacking</p>
               <ul class="project-detail">
                 <li><b>简介：</b>以 Qwen2.5-1.5B-Instruct 为底座，在 GSM8K 上完成“Verifier 设计 → LoRA SFT → GRPO 风格强化学习”的可验证奖励后训练。</li>
-                <li><b>创新一 · 安全 Verifier 与严格评测：</b>不依赖 eval 的数值验证器，对分数、百分数、科学计数法等做精确比较；评测以题目总数为分母，缺失预测按错误计，避免幸存者偏差。</li>
-                <li><b>创新二 · 零方差组过滤：</b>对每道题采样 4 条回答（共 26,828 条），先做组内 reward 方差分析，59.33% 的组有学习信号，只在这些组上做 GRPO 风格的 LoRA 更新。</li>
-                <li><b>创新三 · 奖励审计与 reward hacking 检测：</b>答案奖励 +1.0、格式奖励 +0.1、长度惩罚至多 0.2；对全部 rollout 做投机检测，标记 15.62% 的可疑输出（计算标记矛盾、重复灌水、异常超长）。</li>
+                <li><b>创新一 · 零方差组过滤：</b>对每道题采样 4 条回答（共 26,828 条），先做组内 reward 方差分析，59.33% 的组有学习信号，只在这些组上做 GRPO 风格的 LoRA 更新。</li>
+                <li><b>创新二 · 奖励审计与 reward hacking 检测：</b>答案奖励 +1.0、格式奖励 +0.1、长度惩罚至多 0.2；对全部 rollout 做投机检测，标记 15.62% 的可疑输出（计算标记矛盾、重复灌水、异常超长）。</li>
                 <li><b>成果：</b>GSM8K 测试集（1,319 题）strict accuracy 由 26.76% 提升到 57.54%（+30.78 个百分点），格式合规率由 38.51% 提升到 99.70%。</li>
                 <li><b>边界：</b>GRPO 部分为离线简化原型（固定 rollout、completion 级 log-prob、KL 代理）。</li>
               </ul>
@@ -753,7 +751,7 @@
         <ul class="skills-list">
           <li class="reveal-item"><b>语言：</b>Python、C++、MATLAB、LaTeX</li>
           <li class="reveal-item"><b>框架与工具：</b>PyTorch、Scikit-learn、Pandas、NumPy、Git、PyCharm、VS Code、Trae</li>
-          <li class="reveal-item"><b>Agent RSI 与 Agentic RL：</b>Agent Harness / Agent Loop、显式 Graph 工作流、教师蒸馏、SFT、在线 GRPO、动作级信用分配（GiGPO）、DPO、工具调用、Harness 自进化（RSI）、失败轨迹诊断与聚类、分层重放与剪枝、pass@k / pass<sup>k</sup> 评测</li>
+          <li class="reveal-item"><b>Agent RSI 与 Agentic RL：</b>Agent Harness / Agent Loop、LangGraph、教师蒸馏、SFT、GRPO、GiGPO、DPO</li>
           <li class="reveal-item"><b>生成模型：</b>Diffusion Model、Stable Diffusion、Flow Matching</li>
           <li class="reveal-item"><b>数字人与 3D 人脸：</b>FLAME、ARKit（51 维）、SMIRK</li>
           <li class="reveal-item"><b>英语：</b>CET-6（452）、CET-4（501）</li>
